@@ -13,6 +13,8 @@ public partial class Laberinto : Node2D
 
 	[Export] public PackedScene EscenaDiscoInti { get; set; }
 
+	[Export] public PackedScene EscenaSupay { get; set; }
+
 	[Export] public PackedScene EscenaPuertaFinal { get; set; }
 
 	RandomNumberGenerator _rng;
@@ -24,9 +26,11 @@ public partial class Laberinto : Node2D
 	PolvoTecho _PolvoTecho;
 	PolvoPuertas _PolvoPuertas;
 	DiscoInti _discoInti;
+	Supay _supay;
 	PuertaFinal _puertaFinal;
 	ContadorDiscos _contadorDiscos;
 	CanvasModulate _oscuridad;
+	bool _regeneracionPendiente;
 
 	private enum Celda
 	{
@@ -129,6 +133,8 @@ public partial class Laberinto : Node2D
 		CrearDiscoInti();
 
 		CrearPuertaFinal();
+
+		CrearSupay();
 
 		CrearNavegacion();
 
@@ -811,6 +817,58 @@ public partial class Laberinto : Node2D
 		}
 	}
 
+	private int BloqueOrigenDisco()
+	{
+		Vector2I celda = PosicionMundoAIndiceMapa(_discoInti.GlobalPosition);
+		foreach (Vector2I desplazamiento in _desplazamientos)
+		{
+			Vector2I candidata = celda + desplazamiento;
+			int bloque = IndiceBloqueDe(candidata);
+			if (bloque != -1)
+			{
+				return bloque;
+			}
+		}
+
+		return BloqueInca;
+	}
+
+	private void RecolocarDiscoSiCaido()
+	{
+		if (!_discoInti.EstaCaido)
+		{
+			return;
+		}
+
+		int bloqueOrigen = BloqueOrigenDisco();
+
+		if (bloqueOrigen == -1)
+		{
+			GD.PushWarning($"Laberinto.RecolocarDiscoSiCaido: ni el disco ({_discoInti.GlobalPosition}) ni el Inca están en una sala. El disco se queda donde está hasta el próximo ciclo.");
+			return;
+		}
+
+		int[] distancias = DistanciasDesde(bloqueOrigen);
+		List<int> candidatos = [];
+		for (int i = 0; i < distancias.Length; i++)
+		{
+			if (distancias[i] >= LaberintoConfig.Recogibles.DiscoInti.SaltosMin && distancias[i] <= LaberintoConfig.Recogibles.DiscoInti.SaltosMax)
+			{
+				candidatos.Add(i);
+			}
+		}
+
+		if (candidatos.Count == 0)
+		{
+			GD.PushWarning($"Laberinto.RecolocarDiscoSiCaido: no hay salas a {LaberintoConfig.Recogibles.DiscoInti.SaltosMin}–{LaberintoConfig.Recogibles.DiscoInti.SaltosMax} saltos desde la sala {bloqueOrigen}. El disco se queda donde está hasta el próximo ciclo.");
+			return;
+		}
+
+		int bloqueDestino = candidatos[_rng.RandiRange(0, candidatos.Count - 1)];
+
+		UbicarDiscoInti(ElegirEsquinaBloque(bloqueDestino));
+	}
+
 	private void ProgramarSiguienteCiclo()
 	{
 		_estadoCiclo = EstadoCiclo.Calma;
@@ -840,6 +898,7 @@ public partial class Laberinto : Node2D
 			// Quito de la lista las hojas de coca que ya fueron consumidas y reubico las que quedan pendientes
 			_hojasCoca.RemoveAll(h => !IsInstanceValid(h));
 			UbicarHojasDeCoca();
+			RecolocarDiscoSiCaido();
 
 			if (!SalasConectadas(-1))
 			{
@@ -1227,15 +1286,17 @@ public partial class Laberinto : Node2D
 		return [.. indices[..cantidadReal]];
 	}
 
-	private Vector2I ElegirEsquinaBloque(int indiceBloque)
+	private Vector2I ElegirEsquinaBloque(int indiceBloque, Vector2I? excluida = null)
 	{
 		Rect2I piso = _bloques[indiceBloque].Grow(-LaberintoConfig.Muro.GrosorBorde);
-		Vector2I[] esquinas = [
+		Vector2I[] esquinas = [.. new []
+		{
 			piso.Position,
 			new Vector2I(piso.End.X - 1, piso.Position.Y),
 			new Vector2I(piso.Position.X, piso.End.Y - 1),
 			piso.End - Vector2I.One
-		];
+		}
+		.Where(esquina => esquina != excluida)];
 
 		Vector2I[] elegibles = [.. esquinas.Where(esquina => !_ocupantes.ContainsKey(esquina))];
 
@@ -1248,7 +1309,7 @@ public partial class Laberinto : Node2D
 				throw new InvalidOperationException($"En el bloque {indiceBloque}, no quedan esquinas disponibles que permitan superponerse");
 			}
 
-			GD.PushWarning($"Bloque {indiceBloque}: las 4 esquinas están ocupadas; se encimará con otro objeto.");
+			GD.PushWarning($"Bloque {indiceBloque}: las {esquinas.Length} esquinas están ocupadas; se encimará con otro objeto.");
 		}
 
 		return elegibles[_rng.RandiRange(0, elegibles.Length - 1)];
@@ -1491,6 +1552,14 @@ public partial class Laberinto : Node2D
 		return IndiceMapaAPosicionMundo(destino);
 	}
 
+	public Vector2 ElegirPuntoEmergencia(Vector2 posicionTomado)
+	{
+		Vector2I celda = PosicionMundoAIndiceMapa(posicionTomado);
+		int bloque = IndiceBloqueDe(celda);
+		Vector2I esquina = ElegirEsquinaBloque(bloque, celda);
+		return IndiceMapaAPosicionMundo(esquina);
+	}
+
 	private void Barajar<T>(IList<T> elementos)
 	{
 		// Algoritmo Fisher-Yates
@@ -1508,20 +1577,46 @@ public partial class Laberinto : Node2D
 		AddChild(_discoInti);
 	}
 
+	private void CrearSupay()
+	{
+		_supay = EscenaSupay.Instantiate<Supay>();
+		_supay.Inicializar(this, _Inca, _discoInti);
+		_supay.EmersionIniciada += _CamaraInca.OnGolpeIniciado;
+		_supay.EmersionIniciada += _Inca.OnSupayEmergio;
+		_supay.Hundido += OnSupayHundido;
+		AddChild(_supay);
+	}
+
 	private void UbicarDiscoInti(Vector2I celda)
 	{
+		List<Vector2I> celdasViejas = [.. _ocupantes
+			.Where(kvp => kvp.Value == Ocupante.DiscoInti)
+			.Select(kvp => kvp.Key)];
+
+		foreach (Vector2I celdaVieja in celdasViejas)
+		{
+			_ocupantes.Remove(celdaVieja);
+		}
+
 		// Indexador en vez de Add: aquí sí se permite sobrescribir. ElegirEsquinaBloque solo
 		// devuelve una celda ocupada si su ocupante PermiteSuperponer() (hoy, solo HojaCoca).
 		// El disco tiene prioridad porque es el objetivo del juego; la hoja sigue en la escena,
 		// solo pierde su registro en _ocupantes.
 		_ocupantes[celda] = Ocupante.DiscoInti;
-		_discoInti.Reaparecer(IndiceMapaAPosicionMundo(celda));
+		_discoInti.Ubicar(IndiceMapaAPosicionMundo(celda));
 	}
 
 	private void OnDiscoColocado(int colocados)
 	{
-		CallDeferred(MethodName.GenerarCueva);
 		_contadorDiscos.Actualizar(colocados);
+		if (_supay.EstaFueraDeEscena)
+		{
+			CallDeferred(MethodName.GenerarCueva);
+		}
+		else
+		{
+			_regeneracionPendiente = true;
+		}
 	}
 
 	private void OnPuertaAbierta()
@@ -1750,5 +1845,16 @@ public partial class Laberinto : Node2D
 		DibujarMurosInterior();
 
 		ProgramarSiguienteCiclo();
+	}
+
+	private void OnSupayHundido()
+	{
+		if (!_regeneracionPendiente)
+		{
+			return;
+		}
+
+		_regeneracionPendiente = false;
+		CallDeferred(MethodName.GenerarCueva);
 	}
 }
