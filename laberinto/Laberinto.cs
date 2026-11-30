@@ -872,7 +872,9 @@ public partial class Laberinto : Node2D
 	private void ProgramarSiguienteCiclo()
 	{
 		_estadoCiclo = EstadoCiclo.Calma;
-		_TimerMutacion.WaitTime = _rng.RandfRange(LaberintoConfig.Mutacion.CalmaMinSeg, LaberintoConfig.Mutacion.CalmaMaxSeg);
+		int ultimoActo = Mathf.Min(LaberintoConfig.Mutacion.CalmaMinSeg.Length, LaberintoConfig.Mutacion.CalmaMaxSeg.Length) - 1;
+		int acto = Mathf.Min(_puertaFinal.TotalDiscosColocados, ultimoActo);
+		_TimerMutacion.WaitTime = _rng.RandfRange(LaberintoConfig.Mutacion.CalmaMinSeg[acto], LaberintoConfig.Mutacion.CalmaMaxSeg[acto]);
 		_TimerMutacion.Start();
 	}
 

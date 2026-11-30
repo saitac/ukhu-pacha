@@ -22,6 +22,7 @@ public partial class PuertaFinal : StaticBody2D
 	private int _colocados = 0;
 
 	public int TotalDiscos => _discos.Length;
+	public int TotalDiscosColocados => _colocados;
 
 	public override void _Ready()
 	{
