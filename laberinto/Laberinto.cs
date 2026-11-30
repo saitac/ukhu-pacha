@@ -30,6 +30,7 @@ public partial class Laberinto : Node2D
 	PuertaFinal _puertaFinal;
 	ContadorDiscos _contadorDiscos;
 	CanvasModulate _oscuridad;
+	bool _regeneracionPendiente;
 
 	private enum Celda
 	{
@@ -1582,6 +1583,7 @@ public partial class Laberinto : Node2D
 		_supay.Inicializar(this, _Inca, _discoInti);
 		_supay.EmersionIniciada += _CamaraInca.OnGolpeIniciado;
 		_supay.EmersionIniciada += _Inca.OnSupayEmergio;
+		_supay.Hundido += OnSupayHundido;
 		AddChild(_supay);
 	}
 
@@ -1606,8 +1608,15 @@ public partial class Laberinto : Node2D
 
 	private void OnDiscoColocado(int colocados)
 	{
-		CallDeferred(MethodName.GenerarCueva);
 		_contadorDiscos.Actualizar(colocados);
+		if (_supay.EstaFueraDeEscena)
+		{
+			CallDeferred(MethodName.GenerarCueva);
+		}
+		else
+		{
+			_regeneracionPendiente = true;
+		}
 	}
 
 	private void OnPuertaAbierta()
@@ -1836,5 +1845,16 @@ public partial class Laberinto : Node2D
 		DibujarMurosInterior();
 
 		ProgramarSiguienteCiclo();
+	}
+
+	private void OnSupayHundido()
+	{
+		if (!_regeneracionPendiente)
+		{
+			return;
+		}
+
+		_regeneracionPendiente = false;
+		CallDeferred(MethodName.GenerarCueva);
 	}
 }

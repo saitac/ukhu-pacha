@@ -14,6 +14,9 @@ public partial class Supay : Enemigo
 	[Signal]
 	public delegate void EmersionIniciadaEventHandler(float duracion);
 
+	[Signal]
+	public delegate void HundidoEventHandler();
+
 	[Export]
 	public float VelocidadPersecucion = 200f;
 
@@ -34,6 +37,8 @@ public partial class Supay : Enemigo
 	private Tween _tweenDestello;
 	private float _energiaReposo;
 	private CpuParticles2D _humareda;
+
+	public bool EstaFueraDeEscena => _estado == Estado.FueraDeEscena;
 
 	public override void _Ready()
 	{
@@ -175,6 +180,7 @@ public partial class Supay : Enemigo
 		else if (_estado == Estado.Desapareciendo)
 		{
 			CambiarEstado(Estado.FueraDeEscena);
+			EmitSignal(SignalName.Hundido);
 		}
 	}
 
