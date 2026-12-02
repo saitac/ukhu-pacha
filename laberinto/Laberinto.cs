@@ -1846,6 +1846,12 @@ public partial class Laberinto : Node2D
 
 		DibujarMurosInterior();
 
+		// Si se regenera durante el aviso, la mutación pendiente se cancela: cerrar temblor y polvo
+		if (_estadoCiclo == EstadoCiclo.Aviso)
+		{
+			EmitSignal(SignalName.MutacionOcurrida);
+		}
+
 		ProgramarSiguienteCiclo();
 	}
 
