@@ -209,7 +209,6 @@ fill_to = Vector2(1, 0.5)
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_bhh08")
-DanoGolpe = 0.25
 
 [node name="Chicote" type="AnimatedSprite2D" parent="." unique_id=1823157432]
 visible = false

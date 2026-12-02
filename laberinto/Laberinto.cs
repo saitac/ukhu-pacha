@@ -872,7 +872,9 @@ public partial class Laberinto : Node2D
 	private void ProgramarSiguienteCiclo()
 	{
 		_estadoCiclo = EstadoCiclo.Calma;
-		_TimerMutacion.WaitTime = _rng.RandfRange(LaberintoConfig.Mutacion.CalmaMinSeg, LaberintoConfig.Mutacion.CalmaMaxSeg);
+		int ultimoActo = Mathf.Min(LaberintoConfig.Mutacion.CalmaMinSeg.Length, LaberintoConfig.Mutacion.CalmaMaxSeg.Length) - 1;
+		int acto = Mathf.Min(_puertaFinal.TotalDiscosColocados, ultimoActo);
+		_TimerMutacion.WaitTime = _rng.RandfRange(LaberintoConfig.Mutacion.CalmaMinSeg[acto], LaberintoConfig.Mutacion.CalmaMaxSeg[acto]);
 		_TimerMutacion.Start();
 	}
 
@@ -1609,6 +1611,8 @@ public partial class Laberinto : Node2D
 	private void OnDiscoColocado(int colocados)
 	{
 		_contadorDiscos.Actualizar(colocados);
+		_supay.AjustarNivel(colocados);
+
 		if (_supay.EstaFueraDeEscena)
 		{
 			CallDeferred(MethodName.GenerarCueva);
@@ -1843,6 +1847,12 @@ public partial class Laberinto : Node2D
 		}
 
 		DibujarMurosInterior();
+
+		// Si se regenera durante el aviso, la mutación pendiente se cancela: cerrar temblor y polvo
+		if (_estadoCiclo == EstadoCiclo.Aviso)
+		{
+			EmitSignal(SignalName.MutacionOcurrida);
+		}
 
 		ProgramarSiguienteCiclo();
 	}
