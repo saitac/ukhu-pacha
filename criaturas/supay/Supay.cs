@@ -18,9 +18,6 @@ public partial class Supay : Enemigo
 	public delegate void HundidoEventHandler();
 
 	[Export]
-	public float VelocidadPersecucion = 200f;
-
-	[Export]
 	public float DuracionTemblorEmersion = 0.3f;
 
 	[Export]
@@ -29,6 +26,13 @@ public partial class Supay : Enemigo
 	[Export]
 	public float EnergiaDestello = 2.0f;
 
+	[Export]
+	public float[] VelocidadPorActo = [200.0f, 240.0f, 280.0f];
+
+	[Export]
+	public float[] DanoPorActo = [0.25f, 0.30f, 0.35f];
+
+	private float _velocidadPersecucion;
 	private DiscoInti _discoInti;
 	private Estado _estado = Estado.FueraDeEscena;
 	private AnimatedSprite2D _chicote;
@@ -69,7 +73,7 @@ public partial class Supay : Enemigo
 				}
 				else
 				{
-					Perseguir(delta, VelocidadPersecucion);
+					Perseguir(delta, _velocidadPersecucion);
 					ActualizarAnimacion();
 				}
 				break;
@@ -102,6 +106,7 @@ public partial class Supay : Enemigo
 		_laberinto = laberinto;
 		_inca = inca;
 		_discoInti = discoInti;
+		AjustarNivel(0);
 		_discoInti.Tomado += OnDiscoTomado;
 		_discoInti.Liberado += OnDiscoLiberado;
 	}
@@ -272,5 +277,14 @@ public partial class Supay : Enemigo
 		_tweenDestello.TweenProperty(_resplandor, Light2D.PropertyName.Energy.ToString(), _energiaReposo, DuracionDestello)
 			.SetTrans(Tween.TransitionType.Cubic)
 			.SetEase(Tween.EaseType.Out);
+	}
+
+	public void AjustarNivel(int colocados)
+	{
+		int actoVelocidad = Mathf.Min(colocados, VelocidadPorActo.Length - 1);
+		int actoDano = Mathf.Min(colocados, DanoPorActo.Length - 1);
+
+		_velocidadPersecucion = VelocidadPorActo[actoVelocidad];
+		DanoGolpe = DanoPorActo[actoDano];
 	}
 }

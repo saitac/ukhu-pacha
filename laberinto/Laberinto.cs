@@ -1611,6 +1611,8 @@ public partial class Laberinto : Node2D
 	private void OnDiscoColocado(int colocados)
 	{
 		_contadorDiscos.Actualizar(colocados);
+		_supay.AjustarNivel(colocados);
+
 		if (_supay.EstaFueraDeEscena)
 		{
 			CallDeferred(MethodName.GenerarCueva);
