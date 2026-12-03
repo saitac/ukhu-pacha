@@ -32,21 +32,21 @@ offset = Vector2(0, -16)
 [node name="Disco1" type="Sprite2D" parent="Discos" unique_id=887688921]
 visible = false
 light_mask = 2
-position = Vector2(0, -66)
+position = Vector2(-27, -126)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
 [node name="Disco2" type="Sprite2D" parent="Discos" unique_id=1756349864]
 visible = false
 light_mask = 2
-position = Vector2(0, -30)
+position = Vector2(27, -126)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
 [node name="Disco3" type="Sprite2D" parent="Discos" unique_id=1453324403]
 visible = false
 light_mask = 2
-position = Vector2(0, 6)
+position = Vector2(0, -105)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
