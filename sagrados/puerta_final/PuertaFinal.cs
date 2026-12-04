@@ -15,11 +15,18 @@ public partial class PuertaFinal : StaticBody2D
 	[Signal]
 	public delegate void AbiertaEventHandler();
 
+	[Export]
+	public float DuracionApertura = 5.0f;
+
 	private Sprite2D _losa;
 	private Sprite2D[] _discos;
 	private Area2D _zona;
 	private DiscoInti _discoInti = null;
 	private int _colocados = 0;
+	private Vector2 _losaOffset;
+	private Rect2 _losaRegion;
+	private const int FilaSuelo = 59;
+	private const int FilaTechoLosa = 18;
 
 	public int TotalDiscos => _discos.Length;
 	public int TotalDiscosColocados => _colocados;
@@ -27,6 +34,8 @@ public partial class PuertaFinal : StaticBody2D
 	public override void _Ready()
 	{
 		_losa = GetNode<Sprite2D>("Losa");
+		_losaOffset = _losa.Offset;
+		_losaRegion = _losa.RegionRect;
 
 		_discos = new Sprite2D[]
 		{
@@ -52,8 +61,12 @@ public partial class PuertaFinal : StaticBody2D
 
 		if (_colocados == _discos.Length)
 		{
-			_losa.Visible = false;
-			EmitSignal(SignalName.Abierta);
+			Tween tweenApertura = CreateTween();
+			tweenApertura.TweenMethod(Callable.From<float>(HundirLosa), 0f, (float)(FilaSuelo - FilaTechoLosa), DuracionApertura)
+				.SetTrans(Tween.TransitionType.Cubic)
+				.SetEase(Tween.EaseType.Out);
+
+			tweenApertura.TweenCallback(Callable.From(() => EmitSignal(SignalName.Abierta)));
 		}
 		else
 		{
@@ -88,6 +101,22 @@ public partial class PuertaFinal : StaticBody2D
 		}
 
 		_discoInti.Entregar();
+		ColocarDisco();
+	}
+
+	private void HundirLosa(float d)
+	{
+		float filas = Mathf.Round(d);
+		_losa.Offset = _losaOffset + new Vector2(0, filas);
+		_losa.RegionRect = new Rect2(_losaRegion.Position, new Vector2(_losaRegion.Size.X, FilaSuelo - filas));
+	}
+
+	/// <summary>
+	/// Solo debug (tecla F4): coloca un disco sin pasar por IntentarColocar.
+	/// No llama a Entregar(): el disco real sigue en juego y el Supay no se hunde.
+	/// </summary>
+	public void DebugColocarDisco()
+	{
 		ColocarDisco();
 	}
 }

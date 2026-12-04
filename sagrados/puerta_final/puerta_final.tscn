@@ -25,7 +25,10 @@ offset = Vector2(0, -16)
 light_mask = 2
 scale = Vector2(3, 3)
 texture = ExtResource("2_v6p1e")
-offset = Vector2(0, -16)
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 64)
 
 [node name="Discos" type="Node2D" parent="." unique_id=1050953274]
 
