@@ -167,6 +167,11 @@ public partial class Laberinto : Node2D
 		{
 			_oscuridad.Visible = !_oscuridad.Visible;
 		}
+
+		if (@event.IsActionPressed("debug_colocar_disco"))
+		{
+			_puertaFinal.DebugColocarDisco();
+		}
 	}
 
 	private void PintarMuroPerimetral()
