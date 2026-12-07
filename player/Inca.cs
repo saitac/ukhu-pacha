@@ -30,6 +30,7 @@ public partial class Inca : CharacterBody2D
 	private float _tiempoSobresalto;
 	private Tween _tweenSobresalto;
 	private Vector2 _posicionReposoSprite;
+	private bool _invulnerable = false;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -72,6 +73,12 @@ public partial class Inca : CharacterBody2D
 		if (@event.IsActionPressed("debug_recargar"))
 		{
 			RecargarAntorcha();
+		}
+
+		if (@event.IsActionPressed("debug_invulnerable"))
+		{
+			_invulnerable = !_invulnerable;
+			GD.Print($"Invulnerable: {_invulnerable}");
 		}
 	}
 
@@ -131,10 +138,11 @@ public partial class Inca : CharacterBody2D
 
 	public void RecibirGolpe(float dano)
 	{
-		if (_vigor.EstaAgotado)
+		if (_invulnerable || _vigor.EstaAgotado)
 		{
 			return;
 		}
+
 		_vigor.Modificar(_vigor.Maximo * -dano);
 		Destellar(ColorGolpe);
 	}
