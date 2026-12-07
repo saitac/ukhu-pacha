@@ -15,6 +15,13 @@ public partial class PuertaFinal : StaticBody2D
 	[Signal]
 	public delegate void AbiertaEventHandler();
 
+	/// <summary>
+	/// Se emite cuando el Inca entra al fondo del portal.
+	/// Solo puede ocurrir después de HabilitarPaso().
+	/// </summary>
+	[Signal]
+	public delegate void IncaCruzoEventHandler();
+
 	[Export]
 	public float DuracionApertura = 5.0f;
 
@@ -32,6 +39,7 @@ public partial class PuertaFinal : StaticBody2D
 	private Area2D _zona;
 	private PointLight2D _luzInti;
 	private CollisionShape2D _colisionLosa;
+	private Area2D _zonaVictoria;
 	private DiscoInti _discoInti = null;
 	private Node2D _nodoDiscos;
 	private int _colocados = 0;
@@ -59,11 +67,11 @@ public partial class PuertaFinal : StaticBody2D
 		};
 
 		_luzInti = GetNode<PointLight2D>("LuzInti");
-
 		_colisionLosa = GetNode<CollisionShape2D>("ColisionLosa");
-
+		_zonaVictoria = GetNode<Area2D>("ZonaVictoria");
 		_zona = GetNode<Area2D>("ZonaColocacion");
 		_zona.BodyEntered += IntentarColocar;
+		_zonaVictoria.BodyEntered += AlEntrarZonaVictoria;
 	}
 
 	private void ColocarDisco()
@@ -124,6 +132,11 @@ public partial class PuertaFinal : StaticBody2D
 		ColocarDisco();
 	}
 
+	private void AlEntrarZonaVictoria(Node2D body)
+	{
+		EmitSignal(SignalName.IncaCruzo);
+	}
+
 	private void HundirLosa(float d)
 	{
 		float filas = Mathf.Round(d);
@@ -148,5 +161,6 @@ public partial class PuertaFinal : StaticBody2D
 	public void HabilitarPaso()
 	{
 		_colisionLosa.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+		_zonaVictoria.SetDeferred(Area2D.PropertyName.Monitoring, true);
 	}
 }

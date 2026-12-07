@@ -22,6 +22,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p8li"]
+size = Vector2(60, 18)
+
 [node name="PuertaFinal" type="StaticBody2D" unique_id=1737571032]
 collision_mask = 0
 script = ExtResource("1_dyaux")
@@ -87,3 +90,12 @@ polygon = PackedVector2Array(-48, -48, -30, -48, -42, 48, -48, 48)
 
 [node name="ColisionMarcoDer" type="CollisionPolygon2D" parent="." unique_id=914681493]
 polygon = PackedVector2Array(30, -48, 48, -48, 48, 48, 42, 48)
+
+[node name="ZonaVictoria" type="Area2D" parent="." unique_id=1008884342]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaVictoria" unique_id=634964698]
+position = Vector2(0, -39)
+shape = SubResource("RectangleShape2D_5p8li")
