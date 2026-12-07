@@ -11,6 +11,17 @@ size = Vector2(96, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k5r3v"]
 size = Vector2(96, 100)
 
+[sub_resource type="Gradient" id="Gradient_h0s6a"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dyaux"]
+gradient = SubResource("Gradient_h0s6a")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="PuertaFinal" type="StaticBody2D" unique_id=1737571032]
 collision_mask = 0
 script = ExtResource("1_dyaux")
@@ -63,3 +74,10 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaColocacion" unique_id=32930302]
 position = Vector2(0, 50)
 shape = SubResource("RectangleShape2D_k5r3v")
+
+[node name="LuzInti" type="PointLight2D" parent="." unique_id=1632425551]
+color = Color(1, 0.8, 0.4, 1)
+energy = 0.0
+range_item_cull_mask = 3
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_dyaux")

@@ -24,9 +24,13 @@ public partial class PuertaFinal : StaticBody2D
 	[Export]
 	public Color ColorBrillo = new Color(3.0f, 2.5f, 1.5f);
 
+	[Export]
+	public float EnergiaLuz = 1.5f;
+
 	private Sprite2D _losa;
 	private Sprite2D[] _discos;
 	private Area2D _zona;
+	private PointLight2D _luzInti;
 	private DiscoInti _discoInti = null;
 	private Node2D _nodoDiscos;
 	private int _colocados = 0;
@@ -53,6 +57,8 @@ public partial class PuertaFinal : StaticBody2D
 			GetNode<Sprite2D>("Discos/Disco3")
 		};
 
+		_luzInti = GetNode<PointLight2D>("LuzInti");
+
 		_zona = GetNode<Area2D>("ZonaColocacion");
 		_zona.BodyEntered += IntentarColocar;
 	}
@@ -72,6 +78,7 @@ public partial class PuertaFinal : StaticBody2D
 		{
 			Tween tweenApertura = CreateTween();
 			tweenApertura.TweenProperty(_nodoDiscos, Node2D.PropertyName.Modulate.ToString(), ColorBrillo, DuracionBrillo);
+			tweenApertura.Parallel().TweenProperty(_luzInti, PointLight2D.PropertyName.Energy.ToString(), EnergiaLuz, DuracionBrillo);
 			tweenApertura.TweenMethod(Callable.From<float>(HundirLosa), 0f, (float)(FilaSuelo - FilaTechoLosa), DuracionApertura)
 				.SetTrans(Tween.TransitionType.Cubic)
 				.SetEase(Tween.EaseType.Out);
