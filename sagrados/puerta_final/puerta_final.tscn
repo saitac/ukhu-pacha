@@ -64,7 +64,7 @@ position = Vector2(0, -105)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1534475028]
+[node name="ColisionLosa" type="CollisionShape2D" parent="." unique_id=1534475028]
 shape = SubResource("RectangleShape2D_hfs8p")
 
 [node name="ZonaColocacion" type="Area2D" parent="." unique_id=2097959510]

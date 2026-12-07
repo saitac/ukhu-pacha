@@ -31,7 +31,7 @@ public partial class PuertaFinal : StaticBody2D
 	private Sprite2D[] _discos;
 	private Area2D _zona;
 	private PointLight2D _luzInti;
-	private CollisionShape2D _colisionPuerta;
+	private CollisionShape2D _colisionLosa;
 	private DiscoInti _discoInti = null;
 	private Node2D _nodoDiscos;
 	private int _colocados = 0;
@@ -60,7 +60,7 @@ public partial class PuertaFinal : StaticBody2D
 
 		_luzInti = GetNode<PointLight2D>("LuzInti");
 
-		_colisionPuerta = GetNode<CollisionShape2D>("CollisionShape2D");
+		_colisionLosa = GetNode<CollisionShape2D>("ColisionLosa");
 
 		_zona = GetNode<Area2D>("ZonaColocacion");
 		_zona.BodyEntered += IntentarColocar;
@@ -147,6 +147,6 @@ public partial class PuertaFinal : StaticBody2D
 	/// </summary>
 	public void HabilitarPaso()
 	{
-		_colisionPuerta.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+		_colisionLosa.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 	}
 }
