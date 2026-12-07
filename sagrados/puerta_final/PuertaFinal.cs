@@ -10,7 +10,7 @@ public partial class PuertaFinal : StaticBody2D
 	public delegate void DiscoColocadoEventHandler(int colocados);
 
 	/// <summary>
-	/// Se emite al colocar el último disco; la losa desaparece
+	/// Se emite al colocar el último disco, cuando la losa terminó de hundirse.
 	/// </summary>
 	[Signal]
 	public delegate void AbiertaEventHandler();
@@ -31,6 +31,7 @@ public partial class PuertaFinal : StaticBody2D
 	private Sprite2D[] _discos;
 	private Area2D _zona;
 	private PointLight2D _luzInti;
+	private CollisionShape2D _colisionPuerta;
 	private DiscoInti _discoInti = null;
 	private Node2D _nodoDiscos;
 	private int _colocados = 0;
@@ -58,6 +59,8 @@ public partial class PuertaFinal : StaticBody2D
 		};
 
 		_luzInti = GetNode<PointLight2D>("LuzInti");
+
+		_colisionPuerta = GetNode<CollisionShape2D>("CollisionShape2D");
 
 		_zona = GetNode<Area2D>("ZonaColocacion");
 		_zona.BodyEntered += IntentarColocar;
@@ -135,5 +138,15 @@ public partial class PuertaFinal : StaticBody2D
 	public void DebugColocarDisco()
 	{
 		ColocarDisco();
+	}
+
+	/// <summary>
+	/// Permite al Inca cruzar el portal: desactiva la colisión sólida de la puerta.
+	/// No se llama al abrirse la losa; lo decide Laberinto
+	/// (en Fase 7, recién al aturdir al Amaru).
+	/// </summary>
+	public void HabilitarPaso()
+	{
+		_colisionPuerta.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 	}
 }

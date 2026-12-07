@@ -81,3 +81,9 @@ energy = 0.0
 range_item_cull_mask = 3
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_dyaux")
+
+[node name="ColisionMarcoIzq" type="CollisionPolygon2D" parent="." unique_id=1468489614]
+polygon = PackedVector2Array(-48, -48, -30, -48, -42, 48, -48, 48)
+
+[node name="ColisionMarcoDer" type="CollisionPolygon2D" parent="." unique_id=914681493]
+polygon = PackedVector2Array(30, -48, 48, -48, 48, 48, 42, 48)

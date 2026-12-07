@@ -1631,6 +1631,7 @@ public partial class Laberinto : Node2D
 	private void OnPuertaAbierta()
 	{
 		_contadorDiscos.Actualizar(_puertaFinal.TotalDiscos);
+		_puertaFinal.HabilitarPaso();
 	}
 
 	private void CrearPuertaFinal()
