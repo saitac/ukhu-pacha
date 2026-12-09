@@ -30,6 +30,7 @@ public partial class Laberinto : Node2D
 	PuertaFinal _puertaFinal;
 	ContadorDiscos _contadorDiscos;
 	CanvasModulate _oscuridad;
+	CanvasLayer _cartelVictoria;
 	bool _regeneracionPendiente;
 
 	private enum Celda
@@ -115,6 +116,7 @@ public partial class Laberinto : Node2D
 		_TimerMutacion = GetNode<Timer>("TimerMutacion");
 		_contadorDiscos = GetNode<ContadorDiscos>("ContadorDiscos");
 		_oscuridad = GetNode<CanvasModulate>("Oscuridad");
+		_cartelVictoria = GetNode<CanvasLayer>("CartelVictoria");
 
 		_TimerMutacion.Timeout += OnCicloPuertas;
 
@@ -1641,6 +1643,7 @@ public partial class Laberinto : Node2D
 		_puertaFinal.Inicializar(_discoInti);
 		_puertaFinal.DiscoColocado += OnDiscoColocado;
 		_puertaFinal.Abierta += OnPuertaAbierta;
+		_puertaFinal.IncaCruzo += OnIncaCruzo;
 	}
 
 	private List<int> ColumnasLibresPuertaFinal(int indiceBloque)
@@ -1872,5 +1875,11 @@ public partial class Laberinto : Node2D
 
 		_regeneracionPendiente = false;
 		CallDeferred(MethodName.GenerarCueva);
+	}
+
+	private void OnIncaCruzo()
+	{
+		_cartelVictoria.Show();
+		GetTree().Paused = true;
 	}
 }
