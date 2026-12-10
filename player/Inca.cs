@@ -31,6 +31,7 @@ public partial class Inca : CharacterBody2D
 	private Tween _tweenSobresalto;
 	private Vector2 _posicionReposoSprite;
 	private bool _invulnerable = false;
+	private bool _atacando = false;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -45,6 +46,7 @@ public partial class Inca : CharacterBody2D
 		_destello = GetNode<PointLight2D>("Destello");
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
+		_incaSprite.AnimationFinished += OnAnimationFinishedInca;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -54,6 +56,17 @@ public partial class Inca : CharacterBody2D
 			_tiempoSobresalto -= (float)delta;
 			Velocity = Vector2.Zero;
 			ActualizaAnimacion(Vector2.Zero);
+			return;
+		}
+
+		if (_atacando)
+		{
+			return;
+		}
+
+		if (Input.IsActionJustPressed("atacar"))
+		{
+			IniciarAtaque();
 			return;
 		}
 
@@ -156,6 +169,8 @@ public partial class Inca : CharacterBody2D
 
 	public void OnSupayEmergio(float duracion)
 	{
+		_atacando = false;
+
 		_tiempoSobresalto = DuracionSobresalto;
 		Vector2 posicionSobresaltoSprite = _posicionReposoSprite + new Vector2(0, -AlturaSobresalto);
 
@@ -182,5 +197,17 @@ public partial class Inca : CharacterBody2D
 
 		_tweenDestello.TweenProperty(_destello, "energy", EnergiaDestello, DuracionSubida);
 		_tweenDestello.TweenProperty(_destello, "energy", 0f, DuracionBajada);
+	}
+
+	private void IniciarAtaque()
+	{
+		Velocity = Vector2.Zero;
+		_atacando = true;
+		_incaSprite.Play("ataque-" + _incaUltimaDireccion.Sufijo());
+	}
+
+	private void OnAnimationFinishedInca()
+	{
+		_atacando = false;
 	}
 }
