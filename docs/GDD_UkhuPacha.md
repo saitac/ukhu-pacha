@@ -277,7 +277,7 @@ public partial class Inca : CharacterBody2D
 - [x] **Fase 3:** Sistema de mutación del laberinto (ciclos + reglas de seguridad)
 - [x] **Fase 4:** Sistema de antorcha (luz dinámica + recarga en tótems)
 - [x] **Fase 5:** Primer enemigo funcional: el **Mallqui** (patrulla, detección por línea de visión, persecución, golpe que baja el vigor y cantidad según las salas). Pospuesto: su visibilidad solo con línea de visión del Inca (ver 3.3) y su entrada saliendo de un muro (Fase 9, pulido); sujetar al Inca (parálisis, ver 4) pasa a la Fase 7, junto al combate de aturdimiento (decisión Fase 6)
-- [ ] **Fase 6:** Sistema de recolección de los 3 discos de Inti + puerta final (incluye a Supay como guardián de cada disco y reponer las hojas de coca al colocar cada disco, ver 3.4 y 3.7)
+- [x] **Fase 6:** Sistema de recolección de los 3 discos de Inti + puerta final (incluye a Supay como guardián de cada disco y reponer las hojas de coca al colocar cada disco, ver 3.4 y 3.7)
 - [ ] **Fase 7:** Combate de aturdimiento (macana, honda, humo; usar un arma suelta el disco de Inti, ver 3.4) + aliados Cóndor (altares) y Puma (cooldown) + enfrentamiento final con el Amaru (derrumbe que forma la arena, luz de Inti, persecución, 2 Mallquis a mitad de vigor; ver 3.5) + parálisis (ver 4)
 - [ ] **Fase 8:** Arte pixel definitivo + animaciones
 - [ ] **Fase 9:** Pulido, sonido, música, menú y pantalla de derrota/victoria (incluye el video final: el Inca divisa la Ciudad Perdida y tira la antorcha; Godot reproduce video nativo solo en Ogg Theora `.ogv`, alternativa: escena en el motor con `AnimationPlayer`)
