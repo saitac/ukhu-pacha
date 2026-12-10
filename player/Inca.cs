@@ -11,6 +11,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float DuracionSobresalto = 0.3f;
 
+	[Export]
+	public float DuracionRecuperacionMacana = 0.3f;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -32,6 +35,7 @@ public partial class Inca : CharacterBody2D
 	private Vector2 _posicionReposoSprite;
 	private bool _invulnerable = false;
 	private bool _atacando = false;
+	private float _tiempoRecuperacionMacana;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -61,6 +65,12 @@ public partial class Inca : CharacterBody2D
 
 		if (_atacando)
 		{
+			return;
+		}
+
+		if (_tiempoRecuperacionMacana > 0)
+		{
+			_tiempoRecuperacionMacana -= (float)delta;
 			return;
 		}
 
@@ -170,6 +180,7 @@ public partial class Inca : CharacterBody2D
 	public void OnSupayEmergio(float duracion)
 	{
 		_atacando = false;
+		_tiempoRecuperacionMacana = 0;
 
 		_tiempoSobresalto = DuracionSobresalto;
 		Vector2 posicionSobresaltoSprite = _posicionReposoSprite + new Vector2(0, -AlturaSobresalto);
@@ -209,5 +220,6 @@ public partial class Inca : CharacterBody2D
 	private void OnAnimationFinishedInca()
 	{
 		_atacando = false;
+		_tiempoRecuperacionMacana = DuracionRecuperacionMacana;
 	}
 }
