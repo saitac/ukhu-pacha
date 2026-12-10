@@ -11,6 +11,20 @@ size = Vector2(96, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k5r3v"]
 size = Vector2(96, 100)
 
+[sub_resource type="Gradient" id="Gradient_h0s6a"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dyaux"]
+gradient = SubResource("Gradient_h0s6a")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p8li"]
+size = Vector2(60, 18)
+
 [node name="PuertaFinal" type="StaticBody2D" unique_id=1737571032]
 collision_mask = 0
 script = ExtResource("1_dyaux")
@@ -25,32 +39,35 @@ offset = Vector2(0, -16)
 light_mask = 2
 scale = Vector2(3, 3)
 texture = ExtResource("2_v6p1e")
-offset = Vector2(0, -16)
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 64)
 
 [node name="Discos" type="Node2D" parent="." unique_id=1050953274]
 
 [node name="Disco1" type="Sprite2D" parent="Discos" unique_id=887688921]
 visible = false
 light_mask = 2
-position = Vector2(0, -66)
+position = Vector2(-27, -126)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
 [node name="Disco2" type="Sprite2D" parent="Discos" unique_id=1756349864]
 visible = false
 light_mask = 2
-position = Vector2(0, -30)
+position = Vector2(27, -126)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
 [node name="Disco3" type="Sprite2D" parent="Discos" unique_id=1453324403]
 visible = false
 light_mask = 2
-position = Vector2(0, 6)
+position = Vector2(0, -105)
 scale = Vector2(3, 3)
 texture = ExtResource("2_wxlg2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1534475028]
+[node name="ColisionLosa" type="CollisionShape2D" parent="." unique_id=1534475028]
 shape = SubResource("RectangleShape2D_hfs8p")
 
 [node name="ZonaColocacion" type="Area2D" parent="." unique_id=2097959510]
@@ -60,3 +77,25 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaColocacion" unique_id=32930302]
 position = Vector2(0, 50)
 shape = SubResource("RectangleShape2D_k5r3v")
+
+[node name="LuzInti" type="PointLight2D" parent="." unique_id=1632425551]
+color = Color(1, 0.8, 0.4, 1)
+energy = 0.0
+range_item_cull_mask = 3
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_dyaux")
+
+[node name="ColisionMarcoIzq" type="CollisionPolygon2D" parent="." unique_id=1468489614]
+polygon = PackedVector2Array(-48, -48, -30, -48, -42, 48, -48, 48)
+
+[node name="ColisionMarcoDer" type="CollisionPolygon2D" parent="." unique_id=914681493]
+polygon = PackedVector2Array(30, -48, 48, -48, 48, 48, 42, 48)
+
+[node name="ZonaVictoria" type="Area2D" parent="." unique_id=1008884342]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaVictoria" unique_id=634964698]
+position = Vector2(0, -39)
+shape = SubResource("RectangleShape2D_5p8li")
