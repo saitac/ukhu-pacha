@@ -39,6 +39,7 @@ public partial class Mallqui : Enemigo
 	private double _tiempoEspera;
 	private Estado _estado = Estado.Patrulla;
 	private Label _etiquetaDepuracion;
+	private Vigor _vigor;
 
 	public override void _Ready()
 	{
@@ -46,10 +47,13 @@ public partial class Mallqui : Enemigo
 
 		_tiempoEspera = GD.RandRange(EsperaMin, EsperaMax);
 		_formaColision = GetNode<CollisionShape2D>("CollisionShape2D");
+		_vigor = GetNode<Vigor>("Vigor");
 
 		// Solo por depuración
 		_etiquetaDepuracion = GetNode<Label>("EtiquetaDepuracion");
 		_etiquetaDepuracion.Visible = Depuracion;
+
+		_vigor.Agotado += OnVigorAgotado;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -104,6 +108,16 @@ public partial class Mallqui : Enemigo
 		{
 			_etiquetaDepuracion.Text = $"{Name}\n{_estado}\nalcance: {_incaAMiAlcance}";
 		}
+	}
+
+	public override void RecibirGolpe(float dano)
+	{
+		if (_vigor.EstaAgotado)
+		{
+			return;
+		}
+
+		_vigor.Modificar(_vigor.Maximo * -dano);
 	}
 
 	public void Inicializar(Laberinto laberinto, Inca inca)
@@ -194,5 +208,10 @@ public partial class Mallqui : Enemigo
 		Velocity = Vector2.Zero;
 		MirarHacia(GlobalPosition.DirectionTo(_inca.GlobalPosition));
 		_inca.RecibirGolpe(DanoGolpe);
+	}
+
+	private void OnVigorAgotado()
+	{
+		GD.Print("Aturdido!!");
 	}
 }

@@ -140,4 +140,9 @@ public partial class Enemigo : CharacterBody2D
 			_incaAMiAlcance = false;
 		}
 	}
+
+	public virtual void RecibirGolpe(float dano)
+	{
+
+	}
 }
