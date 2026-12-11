@@ -50,6 +50,7 @@ public partial class Mallqui : Enemigo
 	private Vigor _vigor;
 	private double _tiempoAturdimiento;
 	private double _tiempoSacudido;
+	private bool _pasoPermitido = false;
 
 	public override void _Ready()
 	{
@@ -122,6 +123,11 @@ public partial class Mallqui : Enemigo
 		}
 
 		ActualizarAnimacion();
+
+		if (_pasoPermitido && _estado != Estado.Aturdido && !_incaAMiAlcance)
+		{
+			PermitirPaso(false);
+		}
 
 		if (Depuracion)
 		{
@@ -216,6 +222,7 @@ public partial class Mallqui : Enemigo
 		{
 			Velocity = Vector2.Zero;
 			_tiempoAturdimiento = DuracionAturdimiento;
+			PermitirPaso(true);
 		}
 		else if (_estado == Estado.Sacudido)
 		{
@@ -275,6 +282,22 @@ public partial class Mallqui : Enemigo
 		if (_estado == Estado.Ataque && _sprite.Frame == 1 && _incaAMiAlcance)
 		{
 			_inca.RecibirGolpe(DanoGolpe);
+		}
+	}
+
+	private void PermitirPaso(bool permitir)
+	{
+		_pasoPermitido = permitir;
+
+		if (_pasoPermitido)
+		{
+			AddCollisionExceptionWith(_inca);
+			_inca.AddCollisionExceptionWith(this);
+		}
+		else
+		{
+			RemoveCollisionExceptionWith(_inca);
+			_inca.RemoveCollisionExceptionWith(this);
 		}
 	}
 }
