@@ -5,11 +5,20 @@ public partial class Inca : CharacterBody2D
 	[Signal]
 	public delegate void MurioEventHandler();
 
+	[Signal]
+	public delegate void ArmaUsadaEventHandler();
+
 	[Export]
 	public float ProporcionGracia = 0.5f;
 
 	[Export]
 	public float DuracionSobresalto = 0.3f;
+
+	[Export]
+	public float DuracionRecuperacionMacana = 0.3f;
+
+	[Export]
+	public float DanoDeMacana = 0.5f;
 
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
@@ -31,6 +40,9 @@ public partial class Inca : CharacterBody2D
 	private Tween _tweenSobresalto;
 	private Vector2 _posicionReposoSprite;
 	private bool _invulnerable = false;
+	private bool _atacando = false;
+	private float _tiempoRecuperacionMacana;
+	private Area2D _zonaMacana;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -43,8 +55,11 @@ public partial class Inca : CharacterBody2D
 		_antorcha = GetNode<Antorcha>("antorcha");
 		_vigor = GetNode<Vigor>("Vigor");
 		_destello = GetNode<PointLight2D>("Destello");
+		_zonaMacana = GetNode<Area2D>("ZonaMacana");
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
+		_incaSprite.AnimationFinished += OnAnimationFinishedInca;
+		_incaSprite.FrameChanged += OnFrameChangedInca;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -54,6 +69,23 @@ public partial class Inca : CharacterBody2D
 			_tiempoSobresalto -= (float)delta;
 			Velocity = Vector2.Zero;
 			ActualizaAnimacion(Vector2.Zero);
+			return;
+		}
+
+		if (_atacando)
+		{
+			return;
+		}
+
+		if (_tiempoRecuperacionMacana > 0)
+		{
+			_tiempoRecuperacionMacana -= (float)delta;
+			return;
+		}
+
+		if (Input.IsActionJustPressed("atacar"))
+		{
+			IniciarAtaque();
 			return;
 		}
 
@@ -156,6 +188,9 @@ public partial class Inca : CharacterBody2D
 
 	public void OnSupayEmergio(float duracion)
 	{
+		_atacando = false;
+		_tiempoRecuperacionMacana = 0;
+
 		_tiempoSobresalto = DuracionSobresalto;
 		Vector2 posicionSobresaltoSprite = _posicionReposoSprite + new Vector2(0, -AlturaSobresalto);
 
@@ -182,5 +217,53 @@ public partial class Inca : CharacterBody2D
 
 		_tweenDestello.TweenProperty(_destello, "energy", EnergiaDestello, DuracionSubida);
 		_tweenDestello.TweenProperty(_destello, "energy", 0f, DuracionBajada);
+	}
+
+	private void OrientarZonaMacana()
+	{
+		switch (_incaUltimaDireccion)
+		{
+			case Direccion.Abajo:
+				_zonaMacana.RotationDegrees = 90f;
+				break;
+			case Direccion.Arriba:
+				_zonaMacana.RotationDegrees = -90f;
+				break;
+			case Direccion.Derecha:
+				_zonaMacana.RotationDegrees = 0f;
+				break;
+			case Direccion.Izquierda:
+				_zonaMacana.RotationDegrees = 180f;
+				break;
+		}
+	}
+
+	private void IniciarAtaque()
+	{
+		Velocity = Vector2.Zero;
+		_atacando = true;
+		OrientarZonaMacana();
+		_incaSprite.Play("ataque-" + _incaUltimaDireccion.Sufijo());
+		EmitSignal(SignalName.ArmaUsada);
+	}
+
+	private void OnAnimationFinishedInca()
+	{
+		_atacando = false;
+		_tiempoRecuperacionMacana = DuracionRecuperacionMacana;
+	}
+
+	private void OnFrameChangedInca()
+	{
+		if (_atacando && _incaSprite.Frame == 1)
+		{
+			foreach (Node2D cuerpo in _zonaMacana.GetOverlappingBodies())
+			{
+				if (cuerpo is Enemigo enemigo)
+				{
+					enemigo.RecibirGolpe(DanoDeMacana);
+				}
+			}
+		}
 	}
 }

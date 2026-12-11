@@ -6,7 +6,9 @@ public partial class Mallqui : Enemigo
 	{
 		Patrulla,
 		Persecucion,
-		Ataque
+		Ataque,
+		Aturdido,
+		Sacudido
 	}
 
 	private const uint CapaMundo = 1;
@@ -35,10 +37,20 @@ public partial class Mallqui : Enemigo
 	[Export]
 	public float RadioVision = 300f;
 
+	[Export]
+	public float DuracionAturdimiento = 5f;
+
+	[Export]
+	public float DuracionSacudido = 0.5f;
+
 	private CollisionShape2D _formaColision;
 	private double _tiempoEspera;
 	private Estado _estado = Estado.Patrulla;
 	private Label _etiquetaDepuracion;
+	private Vigor _vigor;
+	private double _tiempoAturdimiento;
+	private double _tiempoSacudido;
+	private bool _pasoPermitido = false;
 
 	public override void _Ready()
 	{
@@ -46,10 +58,14 @@ public partial class Mallqui : Enemigo
 
 		_tiempoEspera = GD.RandRange(EsperaMin, EsperaMax);
 		_formaColision = GetNode<CollisionShape2D>("CollisionShape2D");
+		_vigor = GetNode<Vigor>("Vigor");
 
 		// Solo por depuración
 		_etiquetaDepuracion = GetNode<Label>("EtiquetaDepuracion");
 		_etiquetaDepuracion.Visible = Depuracion;
+
+		_vigor.Agotado += OnVigorAgotado;
+		_sprite.FrameChanged += OnFrameChanged;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -85,24 +101,52 @@ public partial class Mallqui : Enemigo
 
 				if (_tiempoRecuperacion <= 0)
 				{
-					if (PuedeVerAlInca())
-					{
-						CambiarEstado(Estado.Persecucion);
-					}
-					else
-					{
-						CambiarEstado(Estado.Patrulla);
-					}
+					RetomarActividad();
 				}
 
+				break;
+			case Estado.Aturdido:
+				_tiempoAturdimiento -= delta;
+				if (_tiempoAturdimiento <= 0)
+				{
+					_vigor.Restaurar();
+					RetomarActividad();
+				}
+				break;
+			case Estado.Sacudido:
+				_tiempoSacudido -= delta;
+				if (_tiempoSacudido <= 0)
+				{
+					RetomarActividad();
+				}
 				break;
 		}
 
 		ActualizarAnimacion();
 
+		if (_pasoPermitido && _estado != Estado.Aturdido && !_incaAMiAlcance)
+		{
+			PermitirPaso(false);
+		}
+
 		if (Depuracion)
 		{
 			_etiquetaDepuracion.Text = $"{Name}\n{_estado}\nalcance: {_incaAMiAlcance}";
+		}
+	}
+
+	public override void RecibirGolpe(float dano)
+	{
+		if (_vigor.EstaAgotado)
+		{
+			return;
+		}
+
+		_vigor.Modificar(_vigor.Maximo * -dano);
+
+		if (!_vigor.EstaAgotado)
+		{
+			CambiarEstado(Estado.Sacudido);
 		}
 	}
 
@@ -174,13 +218,33 @@ public partial class Mallqui : Enemigo
 			IniciarAtaque();
 			_tiempoRecuperacion = RecuperacionGolpe;
 		}
+		else if (_estado == Estado.Aturdido)
+		{
+			Velocity = Vector2.Zero;
+			_tiempoAturdimiento = DuracionAturdimiento;
+			PermitirPaso(true);
+		}
+		else if (_estado == Estado.Sacudido)
+		{
+			Velocity = Vector2.Zero;
+			_tiempoSacudido = DuracionSacudido;
+		}
 	}
 
 	private void ActualizarAnimacion()
 	{
+		if (_estado == Estado.Ataque)
+		{
+			return;
+		}
+
 		if (Velocity == Vector2.Zero)
 		{
-			string prefijo = _estado == Estado.Ataque ? "ataque-" : "idle-";
+			string prefijo = _estado switch
+			{
+				Estado.Aturdido => "aturdido-",
+				_ => "idle-"
+			};
 			_sprite.Play(prefijo + SufijoSprite);
 			return;
 		}
@@ -193,6 +257,47 @@ public partial class Mallqui : Enemigo
 	{
 		Velocity = Vector2.Zero;
 		MirarHacia(GlobalPosition.DirectionTo(_inca.GlobalPosition));
-		_inca.RecibirGolpe(DanoGolpe);
+		_sprite.Play("ataque-" + SufijoSprite);
+	}
+
+	private void OnVigorAgotado()
+	{
+		CambiarEstado(Estado.Aturdido);
+	}
+
+	private void RetomarActividad()
+	{
+		if (PuedeVerAlInca())
+		{
+			CambiarEstado(Estado.Persecucion);
+		}
+		else
+		{
+			CambiarEstado(Estado.Patrulla);
+		}
+	}
+
+	private void OnFrameChanged()
+	{
+		if (_estado == Estado.Ataque && _sprite.Frame == 1 && _incaAMiAlcance)
+		{
+			_inca.RecibirGolpe(DanoGolpe);
+		}
+	}
+
+	private void PermitirPaso(bool permitir)
+	{
+		_pasoPermitido = permitir;
+
+		if (_pasoPermitido)
+		{
+			AddCollisionExceptionWith(_inca);
+			_inca.AddCollisionExceptionWith(this);
+		}
+		else
+		{
+			RemoveCollisionExceptionWith(_inca);
+			_inca.RemoveCollisionExceptionWith(this);
+		}
 	}
 }

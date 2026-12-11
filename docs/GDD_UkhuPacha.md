@@ -136,7 +136,7 @@ El jugador **no puede matar** a las criaturas mitológicas; solo aturdir, cegar 
 
 | Herramienta | Tipo | Función |
 |---|---|---|
-| Macana | Cuerpo a cuerpo | Aturde brevemente, lenta, gasta stamina |
+| Macana | Cuerpo a cuerpo | Cada golpe interrumpe el ataque del Mallqui; dos golpes lo aturden 5 segundos. No gasta stamina: su costo es que es lenta y deja al Inca quieto un instante *(decisión Fase 7)* |
 | Honda (Waraka) | A distancia | Aturde/distrae, munición limitada |
 | Bolas de humo de coca/ají | Área | Ciega y aturde temporalmente |
 | Amuleto de Inti | Especial | Destello cegador, daña a criaturas de oscuridad, cooldown largo, consume energía de antorcha |
