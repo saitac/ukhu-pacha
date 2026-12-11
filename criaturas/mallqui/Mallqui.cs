@@ -59,6 +59,7 @@ public partial class Mallqui : Enemigo
 		_etiquetaDepuracion.Visible = Depuracion;
 
 		_vigor.Agotado += OnVigorAgotado;
+		_sprite.FrameChanged += OnFrameChanged;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -203,11 +204,15 @@ public partial class Mallqui : Enemigo
 
 	private void ActualizarAnimacion()
 	{
+		if (_estado == Estado.Ataque)
+		{
+			return;
+		}
+
 		if (Velocity == Vector2.Zero)
 		{
 			string prefijo = _estado switch
 			{
-				Estado.Ataque => "ataque-",
 				Estado.Aturdido => "aturdido-",
 				_ => "idle-"
 			};
@@ -223,7 +228,7 @@ public partial class Mallqui : Enemigo
 	{
 		Velocity = Vector2.Zero;
 		MirarHacia(GlobalPosition.DirectionTo(_inca.GlobalPosition));
-		_inca.RecibirGolpe(DanoGolpe);
+		_sprite.Play("ataque-" + SufijoSprite);
 	}
 
 	private void OnVigorAgotado()
@@ -240,6 +245,14 @@ public partial class Mallqui : Enemigo
 		else
 		{
 			CambiarEstado(Estado.Patrulla);
+		}
+	}
+
+	private void OnFrameChanged()
+	{
+		if (_estado == Estado.Ataque && _sprite.Frame == 1 && _incaAMiAlcance)
+		{
+			_inca.RecibirGolpe(DanoGolpe);
 		}
 	}
 }

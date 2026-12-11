@@ -27,7 +27,7 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_p5262"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 3.2,
 "texture": ExtResource("1_8te4i")
 }, {
 "duration": 1.0,
@@ -38,7 +38,7 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 3.2,
 "texture": ExtResource("4_m7i0u")
 }, {
 "duration": 1.0,
@@ -49,7 +49,7 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 3.2,
 "texture": ExtResource("6_iep11")
 }, {
 "duration": 1.0,
