@@ -6,7 +6,8 @@ public partial class Mallqui : Enemigo
 	{
 		Patrulla,
 		Persecucion,
-		Ataque
+		Ataque,
+		Aturdido
 	}
 
 	private const uint CapaMundo = 1;
@@ -35,11 +36,15 @@ public partial class Mallqui : Enemigo
 	[Export]
 	public float RadioVision = 300f;
 
+	[Export]
+	public float DuracionAturdimiento = 5f;
+
 	private CollisionShape2D _formaColision;
 	private double _tiempoEspera;
 	private Estado _estado = Estado.Patrulla;
 	private Label _etiquetaDepuracion;
 	private Vigor _vigor;
+	private double _tiempoAturdimiento;
 
 	public override void _Ready()
 	{
@@ -89,16 +94,17 @@ public partial class Mallqui : Enemigo
 
 				if (_tiempoRecuperacion <= 0)
 				{
-					if (PuedeVerAlInca())
-					{
-						CambiarEstado(Estado.Persecucion);
-					}
-					else
-					{
-						CambiarEstado(Estado.Patrulla);
-					}
+					RetomarActividad();
 				}
 
+				break;
+			case Estado.Aturdido:
+				_tiempoAturdimiento -= delta;
+				if (_tiempoAturdimiento <= 0)
+				{
+					_vigor.Restaurar();
+					RetomarActividad();
+				}
 				break;
 		}
 
@@ -188,13 +194,23 @@ public partial class Mallqui : Enemigo
 			IniciarAtaque();
 			_tiempoRecuperacion = RecuperacionGolpe;
 		}
+		else if (_estado == Estado.Aturdido)
+		{
+			Velocity = Vector2.Zero;
+			_tiempoAturdimiento = DuracionAturdimiento;
+		}
 	}
 
 	private void ActualizarAnimacion()
 	{
 		if (Velocity == Vector2.Zero)
 		{
-			string prefijo = _estado == Estado.Ataque ? "ataque-" : "idle-";
+			string prefijo = _estado switch
+			{
+				Estado.Ataque => "ataque-",
+				Estado.Aturdido => "aturdido-",
+				_ => "idle-"
+			};
 			_sprite.Play(prefijo + SufijoSprite);
 			return;
 		}
@@ -212,6 +228,18 @@ public partial class Mallqui : Enemigo
 
 	private void OnVigorAgotado()
 	{
-		GD.Print("Aturdido!!");
+		CambiarEstado(Estado.Aturdido);
+	}
+
+	private void RetomarActividad()
+	{
+		if (PuedeVerAlInca())
+		{
+			CambiarEstado(Estado.Persecucion);
+		}
+		else
+		{
+			CambiarEstado(Estado.Patrulla);
+		}
 	}
 }
