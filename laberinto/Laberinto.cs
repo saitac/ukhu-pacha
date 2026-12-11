@@ -1583,7 +1583,13 @@ public partial class Laberinto : Node2D
 	{
 		_discoInti = EscenaDiscoInti.Instantiate<DiscoInti>();
 		_discoInti.Inicializar(this);
+		_Inca.ArmaUsada += OnArmaUsada;
 		AddChild(_discoInti);
+	}
+
+	private void OnArmaUsada()
+	{
+		_discoInti.Soltar();
 	}
 
 	private void CrearSupay()
