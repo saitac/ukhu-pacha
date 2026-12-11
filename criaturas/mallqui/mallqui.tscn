@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://b0m523nwwv8ia" path="res://criaturas/mallqui/sprites/walk-right-mallqui-04-izquierda.png" id="11_ha60m"]
 [ext_resource type="Texture2D" uid="uid://ctun28086xesr" path="res://criaturas/mallqui/sprites/walk-up-mallqui-04-izquierda.png" id="11_p2m3v"]
 [ext_resource type="Script" uid="uid://rsr7kc5iw1mx" path="res://comun/Vigor.cs" id="20_57wph"]
+[ext_resource type="PackedScene" uid="uid://clcvbl088ll40" path="res://comun/BarraVigor.tscn" id="24_2fbyd"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_p5262"]
 animations = [{
@@ -194,3 +195,8 @@ offset_bottom = 23.0
 
 [node name="Vigor" type="Node" parent="." unique_id=1718918775]
 script = ExtResource("20_57wph")
+
+[node name="BarraVigor" parent="." unique_id=545503112 node_paths=PackedStringArray("Vigor") instance=ExtResource("24_2fbyd")]
+offset_top = -45.0
+offset_bottom = -35.0
+Vigor = NodePath("../Vigor")
