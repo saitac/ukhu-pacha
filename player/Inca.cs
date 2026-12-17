@@ -20,6 +20,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float DanoDeMacana = 0.5f;
 
+	[Export]
+	public float EnfriamientoPuma = 30f;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -43,6 +46,7 @@ public partial class Inca : CharacterBody2D
 	private bool _atacando = false;
 	private float _tiempoRecuperacionMacana;
 	private Area2D _zonaMacana;
+	private float _pumaRestante = 0;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -64,6 +68,8 @@ public partial class Inca : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		_pumaRestante = Mathf.Max(_pumaRestante - (float)delta, 0f);
+
 		if (_tiempoSobresalto > 0)
 		{
 			_tiempoSobresalto -= (float)delta;
@@ -87,6 +93,15 @@ public partial class Inca : CharacterBody2D
 		{
 			IniciarAtaque();
 			return;
+		}
+
+		if (Input.IsActionJustPressed("puma"))
+		{
+			if (!_vigor.EstaAgotado && _pumaRestante <= 0)
+			{
+				GD.Print("¡Puma!");
+				_pumaRestante = EnfriamientoPuma;
+			}
 		}
 
 		Vector2 direccion = Input.GetVector("move_left", "move_right", "move_up", "move_down");
