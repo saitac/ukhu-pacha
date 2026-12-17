@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://bmrten5j8dx7e" path="res://comun/Seguidor.cs" id="21_8xacw"]
 [ext_resource type="PackedScene" uid="uid://clcvbl088ll40" path="res://comun/BarraVigor.tscn" id="22_pn03x"]
 [ext_resource type="Texture2D" uid="uid://b0kjmvj1rdlrp" path="res://comun/luz_radial.tres" id="23_pn03x"]
+[ext_resource type="Texture2D" uid="uid://bigcrptdkqu7n" path="res://player/sprites/puma-onda.png" id="31_trvj5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jdori"]
 animations = [{
@@ -231,3 +232,7 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaMacana" unique_id=516302575]
 position = Vector2(37.5, 0)
 shape = SubResource("RectangleShape2D_k5r3v")
+
+[node name="OndaPuma" type="Sprite2D" parent="." unique_id=1900947150]
+visible = false
+texture = ExtResource("31_trvj5")
