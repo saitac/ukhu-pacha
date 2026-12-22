@@ -23,6 +23,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float EnfriamientoPuma = 30f;
 
+	[Export]
+	public float DuracionOndaPuma = 0.4f;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -47,6 +50,8 @@ public partial class Inca : CharacterBody2D
 	private float _tiempoRecuperacionMacana;
 	private Area2D _zonaMacana;
 	private float _pumaRestante = 0;
+	private Sprite2D _ondaPuma;
+	private Tween _tweenOndaPuma;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -60,6 +65,8 @@ public partial class Inca : CharacterBody2D
 		_vigor = GetNode<Vigor>("Vigor");
 		_destello = GetNode<PointLight2D>("Destello");
 		_zonaMacana = GetNode<Area2D>("ZonaMacana");
+		_ondaPuma = GetNode<Sprite2D>("OndaPuma");
+
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
 		_incaSprite.AnimationFinished += OnAnimationFinishedInca;
@@ -99,7 +106,7 @@ public partial class Inca : CharacterBody2D
 		{
 			if (!_vigor.EstaAgotado && _pumaRestante <= 0)
 			{
-				GD.Print("¡Puma!");
+				MostrarOndaPuma();
 				_pumaRestante = EnfriamientoPuma;
 			}
 		}
@@ -280,5 +287,24 @@ public partial class Inca : CharacterBody2D
 				}
 			}
 		}
+	}
+
+	private void MostrarOndaPuma()
+	{
+		_tweenOndaPuma?.Kill();
+		_ondaPuma.Visible = true;
+		_ondaPuma.Scale = new Vector2(0.2f, 0.2f);
+		Color modulateColor = _ondaPuma.Modulate;
+		modulateColor.A = 1f;
+		_ondaPuma.Modulate = modulateColor;
+
+		_tweenOndaPuma = CreateTween();
+		_tweenOndaPuma.TweenProperty(_ondaPuma, Sprite2D.PropertyName.Scale.ToString(), Vector2.One, DuracionOndaPuma)
+			.SetTrans(Tween.TransitionType.Cubic)
+			.SetEase(Tween.EaseType.Out);
+		_tweenOndaPuma.Parallel().TweenProperty(_ondaPuma, $"{Sprite2D.PropertyName.Modulate}:a", 0.0f, DuracionOndaPuma)
+			.SetTrans(Tween.TransitionType.Linear);
+
+		_tweenOndaPuma.TweenCallback(Callable.From(()=>_ondaPuma.Visible = false));
 	}
 }
