@@ -160,7 +160,7 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
 - **Cóndor:** invocable en altares específicos → vista cenital temporal para "espiar" el laberinto. Los altares **se recolocan junto con los tótems** cada vez que cambian las salas. Es especialmente valioso justo después de un cambio de salas, para reorientarse en la cueva nueva.
 - **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
   - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él.
-  - Tras el empuje, el enemigo queda **quieto un instante** (~1 s; no es el aturdimiento de la macana).
+  - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
   - Afecta al **Mallqui y a Supay**; **no al Amaru**, al que solo se vence a golpes de macana.
   - **Cooldown inicial: 30 s** (a ajustar en pruebas). La interfaz indica cuándo está listo.
   - **Usar el Puma suelta el disco de Inti**, igual que la macana (ver 3.4): escapar tiene un costo.

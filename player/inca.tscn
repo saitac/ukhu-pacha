@@ -185,6 +185,9 @@ size = Vector2(55, 84)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k5r3v"]
 size = Vector2(75, 60)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hfs8p"]
+radius = 64.0
+
 [node name="Inca" type="CharacterBody2D" unique_id=313612664]
 collision_layer = 2
 collision_mask = 9
@@ -237,3 +240,11 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaMacana" unique_id=516302575]
 position = Vector2(37.5, 0)
 shape = SubResource("RectangleShape2D_k5r3v")
+
+[node name="ZonaPuma" type="Area2D" parent="." unique_id=632827258]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaPuma" unique_id=170455261]
+position = Vector2(0, -42)
+shape = SubResource("CircleShape2D_hfs8p")

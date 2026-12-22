@@ -26,6 +26,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float DuracionOndaPuma = 0.4f;
 
+	[Export]
+	public float FuerzaPuma = 600f;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -52,6 +55,7 @@ public partial class Inca : CharacterBody2D
 	private float _pumaRestante = 0;
 	private Sprite2D _ondaPuma;
 	private Tween _tweenOndaPuma;
+	private Area2D _zonaPuma;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -66,6 +70,7 @@ public partial class Inca : CharacterBody2D
 		_destello = GetNode<PointLight2D>("Destello");
 		_zonaMacana = GetNode<Area2D>("ZonaMacana");
 		_ondaPuma = GetNode<Sprite2D>("OndaPuma");
+		_zonaPuma = GetNode<Area2D>("ZonaPuma");
 
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
@@ -107,6 +112,7 @@ public partial class Inca : CharacterBody2D
 			if (!_vigor.EstaAgotado && _pumaRestante <= 0)
 			{
 				MostrarOndaPuma();
+				EmpujarEnemigos();
 				_pumaRestante = EnfriamientoPuma;
 			}
 		}
@@ -306,5 +312,17 @@ public partial class Inca : CharacterBody2D
 			.SetTrans(Tween.TransitionType.Linear);
 
 		_tweenOndaPuma.TweenCallback(Callable.From(()=>_ondaPuma.Visible = false));
+	}
+
+	private void EmpujarEnemigos()
+	{
+		foreach(Node2D cuerpo in _zonaPuma.GetOverlappingBodies())
+		{
+			if (cuerpo is Enemigo enemigo)
+			{
+				Vector2 direccion = GlobalPosition.DirectionTo(enemigo.GlobalPosition);
+				enemigo.RecibirEmpuje(direccion * FuerzaPuma);
+			}
+		}
 	}
 }

@@ -8,6 +8,12 @@ public partial class Enemigo : CharacterBody2D
 	[Export]
 	public float RecuperacionGolpe = 1.0f;
 
+	[Export]
+	public float DuracionEmpuje = 2.0f;
+
+	[Export]
+	public float DesaceleracionEmpuje = 3000.0f;
+
 	protected Laberinto _laberinto;
 	protected Inca _inca;
 	protected Vector2I _celdaInca;
@@ -142,6 +148,11 @@ public partial class Enemigo : CharacterBody2D
 	}
 
 	public virtual void RecibirGolpe(float dano)
+	{
+
+	}
+
+	public virtual void RecibirEmpuje(Vector2 impulso)
 	{
 
 	}
