@@ -6,7 +6,7 @@ public partial class Inca : CharacterBody2D
 	public delegate void MurioEventHandler();
 
 	[Signal]
-	public delegate void ArmaUsadaEventHandler();
+	public delegate void AccionDeCombateEventHandler();
 
 	[Export]
 	public float ProporcionGracia = 0.5f;
@@ -113,6 +113,7 @@ public partial class Inca : CharacterBody2D
 			{
 				MostrarOndaPuma();
 				EmpujarEnemigos();
+				EmitSignal(SignalName.AccionDeCombate);
 				_pumaRestante = EnfriamientoPuma;
 			}
 		}
@@ -272,7 +273,7 @@ public partial class Inca : CharacterBody2D
 		_atacando = true;
 		OrientarZonaMacana();
 		_incaSprite.Play("ataque-" + _incaUltimaDireccion.Sufijo());
-		EmitSignal(SignalName.ArmaUsada);
+		EmitSignal(SignalName.AccionDeCombate);
 	}
 
 	private void OnAnimationFinishedInca()

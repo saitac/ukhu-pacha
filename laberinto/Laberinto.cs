@@ -1583,11 +1583,11 @@ public partial class Laberinto : Node2D
 	{
 		_discoInti = EscenaDiscoInti.Instantiate<DiscoInti>();
 		_discoInti.Inicializar(this);
-		_Inca.ArmaUsada += OnArmaUsada;
+		_Inca.AccionDeCombate += OnAccionDeCombate;
 		AddChild(_discoInti);
 	}
 
-	private void OnArmaUsada()
+	private void OnAccionDeCombate()
 	{
 		_discoInti.Soltar();
 	}
