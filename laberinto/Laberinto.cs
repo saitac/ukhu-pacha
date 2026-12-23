@@ -31,6 +31,7 @@ public partial class Laberinto : Node2D
 	ContadorDiscos _contadorDiscos;
 	CanvasModulate _oscuridad;
 	CanvasLayer _cartelVictoria;
+	IndicadorPuma _indicadorPuma;
 	bool _regeneracionPendiente;
 
 	private enum Celda
@@ -117,6 +118,7 @@ public partial class Laberinto : Node2D
 		_contadorDiscos = GetNode<ContadorDiscos>("ContadorDiscos");
 		_oscuridad = GetNode<CanvasModulate>("Oscuridad");
 		_cartelVictoria = GetNode<CanvasLayer>("CartelVictoria");
+		_indicadorPuma = GetNode<IndicadorPuma>("IndicadorPuma");
 
 		_TimerMutacion.Timeout += OnCicloPuertas;
 
@@ -129,6 +131,7 @@ public partial class Laberinto : Node2D
 		PuertasCambiadas += _PolvoPuertas.OnPuertasCambiadas;
 
 		_Inca.Murio += OnIncaMurio;
+		_Inca.EnfriamientoPumaCambiado += OnEnfriamientoPumaCambiado;
 
 		DibujarPiso();
 
@@ -1887,5 +1890,10 @@ public partial class Laberinto : Node2D
 	{
 		_cartelVictoria.Show();
 		GetTree().Paused = true;
+	}
+
+	private void OnEnfriamientoPumaCambiado(float progreso)
+	{
+		_indicadorPuma.Actualizar(progreso);
 	}
 }

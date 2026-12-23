@@ -8,6 +8,9 @@ public partial class Inca : CharacterBody2D
 	[Signal]
 	public delegate void AccionDeCombateEventHandler();
 
+	[Signal]
+	public delegate void EnfriamientoPumaCambiadoEventHandler(float progreso);
+
 	[Export]
 	public float ProporcionGracia = 0.5f;
 
@@ -86,7 +89,14 @@ public partial class Inca : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		float pumaRestanteAnterior = _pumaRestante;
 		_pumaRestante = Mathf.Max(_pumaRestante - (float)delta, 0f);
+
+		if (pumaRestanteAnterior > 0)
+		{
+			float pumaProgreso = 1 - (_pumaRestante / EnfriamientoPuma);
+			EmitSignal(SignalName.EnfriamientoPumaCambiado, pumaProgreso);
+		}
 
 		if (_tiempoSobresalto > 0)
 		{
