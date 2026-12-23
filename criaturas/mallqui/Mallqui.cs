@@ -8,7 +8,8 @@ public partial class Mallqui : Enemigo
 		Persecucion,
 		Ataque,
 		Aturdido,
-		Sacudido
+		Sacudido,
+		Empujado
 	}
 
 	private const uint CapaMundo = 1;
@@ -51,6 +52,7 @@ public partial class Mallqui : Enemigo
 	private double _tiempoAturdimiento;
 	private double _tiempoSacudido;
 	private bool _pasoPermitido = false;
+	private double _tiempoEmpujado;
 
 	public override void _Ready()
 	{
@@ -120,6 +122,15 @@ public partial class Mallqui : Enemigo
 					RetomarActividad();
 				}
 				break;
+			case Estado.Empujado:
+				_tiempoEmpujado -= delta;
+				Velocity = Velocity.MoveToward(Vector2.Zero, DesaceleracionEmpuje * (float)delta);
+				MoveAndSlide();
+				if (_tiempoEmpujado <= 0)
+				{
+					RetomarActividad();
+				}
+				break;
 		}
 
 		ActualizarAnimacion();
@@ -148,6 +159,17 @@ public partial class Mallqui : Enemigo
 		{
 			CambiarEstado(Estado.Sacudido);
 		}
+	}
+
+	public override void RecibirEmpuje(Vector2 impulso)
+	{
+		if (_estado == Estado.Aturdido)
+		{
+			return;
+		}
+
+		Velocity = impulso;
+		CambiarEstado(Estado.Empujado);
 	}
 
 	public void Inicializar(Laberinto laberinto, Inca inca)
@@ -228,6 +250,10 @@ public partial class Mallqui : Enemigo
 		{
 			Velocity = Vector2.Zero;
 			_tiempoSacudido = DuracionSacudido;
+		}
+		else if (_estado == Estado.Empujado)
+		{
+			_tiempoEmpujado = DuracionEmpuje;
 		}
 	}
 

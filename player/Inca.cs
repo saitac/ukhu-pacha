@@ -6,7 +6,10 @@ public partial class Inca : CharacterBody2D
 	public delegate void MurioEventHandler();
 
 	[Signal]
-	public delegate void ArmaUsadaEventHandler();
+	public delegate void AccionDeCombateEventHandler();
+
+	[Signal]
+	public delegate void EnfriamientoPumaCambiadoEventHandler(float progreso);
 
 	[Export]
 	public float ProporcionGracia = 0.5f;
@@ -19,6 +22,18 @@ public partial class Inca : CharacterBody2D
 
 	[Export]
 	public float DanoDeMacana = 0.5f;
+
+	[Export]
+	public float EnfriamientoPuma = 30f;
+
+	[Export]
+	public float DuracionOndaPuma = 0.4f;
+
+	[Export]
+	public float FuerzaPuma = 600f;
+
+	[Export]
+	public float RadioPuma = 192f;
 
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
@@ -43,6 +58,10 @@ public partial class Inca : CharacterBody2D
 	private bool _atacando = false;
 	private float _tiempoRecuperacionMacana;
 	private Area2D _zonaMacana;
+	private float _pumaRestante = 0;
+	private Sprite2D _ondaPuma;
+	private Tween _tweenOndaPuma;
+	private Area2D _zonaPuma;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -56,6 +75,12 @@ public partial class Inca : CharacterBody2D
 		_vigor = GetNode<Vigor>("Vigor");
 		_destello = GetNode<PointLight2D>("Destello");
 		_zonaMacana = GetNode<Area2D>("ZonaMacana");
+		_ondaPuma = GetNode<Sprite2D>("OndaPuma");
+		_zonaPuma = GetNode<Area2D>("ZonaPuma");
+
+		CollisionShape2D zonaPumaCollision = _zonaPuma.GetNode<CollisionShape2D>("CollisionShape2D");
+		((CircleShape2D)zonaPumaCollision.Shape).Radius = RadioPuma;
+
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
 		_incaSprite.AnimationFinished += OnAnimationFinishedInca;
@@ -64,6 +89,15 @@ public partial class Inca : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		float pumaRestanteAnterior = _pumaRestante;
+		_pumaRestante = Mathf.Max(_pumaRestante - (float)delta, 0f);
+
+		if (pumaRestanteAnterior > 0)
+		{
+			float pumaProgreso = 1 - (_pumaRestante / EnfriamientoPuma);
+			EmitSignal(SignalName.EnfriamientoPumaCambiado, pumaProgreso);
+		}
+
 		if (_tiempoSobresalto > 0)
 		{
 			_tiempoSobresalto -= (float)delta;
@@ -87,6 +121,17 @@ public partial class Inca : CharacterBody2D
 		{
 			IniciarAtaque();
 			return;
+		}
+
+		if (Input.IsActionJustPressed("puma"))
+		{
+			if (!_vigor.EstaAgotado && _pumaRestante <= 0)
+			{
+				MostrarOndaPuma();
+				EmpujarEnemigos();
+				EmitSignal(SignalName.AccionDeCombate);
+				_pumaRestante = EnfriamientoPuma;
+			}
 		}
 
 		Vector2 direccion = Input.GetVector("move_left", "move_right", "move_up", "move_down");
@@ -244,7 +289,7 @@ public partial class Inca : CharacterBody2D
 		_atacando = true;
 		OrientarZonaMacana();
 		_incaSprite.Play("ataque-" + _incaUltimaDireccion.Sufijo());
-		EmitSignal(SignalName.ArmaUsada);
+		EmitSignal(SignalName.AccionDeCombate);
 	}
 
 	private void OnAnimationFinishedInca()
@@ -263,6 +308,39 @@ public partial class Inca : CharacterBody2D
 				{
 					enemigo.RecibirGolpe(DanoDeMacana);
 				}
+			}
+		}
+	}
+
+	private void MostrarOndaPuma()
+	{
+		_tweenOndaPuma?.Kill();
+		_ondaPuma.Visible = true;
+		_ondaPuma.Scale = new Vector2(0.2f, 0.2f);
+		Color modulateColor = _ondaPuma.Modulate;
+		modulateColor.A = 1f;
+		_ondaPuma.Modulate = modulateColor;
+
+		float escalaFinal = RadioPuma / (_ondaPuma.Texture.GetWidth() / 2f);
+
+		_tweenOndaPuma = CreateTween();
+		_tweenOndaPuma.TweenProperty(_ondaPuma, Sprite2D.PropertyName.Scale.ToString(), new Vector2(escalaFinal, escalaFinal), DuracionOndaPuma)
+			.SetTrans(Tween.TransitionType.Cubic)
+			.SetEase(Tween.EaseType.Out);
+		_tweenOndaPuma.Parallel().TweenProperty(_ondaPuma, $"{Sprite2D.PropertyName.Modulate}:a", 0.0f, DuracionOndaPuma)
+			.SetTrans(Tween.TransitionType.Linear);
+
+		_tweenOndaPuma.TweenCallback(Callable.From(()=>_ondaPuma.Visible = false));
+	}
+
+	private void EmpujarEnemigos()
+	{
+		foreach(Node2D cuerpo in _zonaPuma.GetOverlappingBodies())
+		{
+			if (cuerpo is Enemigo enemigo)
+			{
+				Vector2 direccion = GlobalPosition.DirectionTo(enemigo.GlobalPosition);
+				enemigo.RecibirEmpuje(direccion * FuerzaPuma);
 			}
 		}
 	}

@@ -97,7 +97,7 @@ Un príncipe inca huye de la conquista española y se refugia en una cueva ances
   - La luz del brasero es **tenue**: marca el tótem como un faro, pero no ilumina toda la sala.
 - **Visibilidad:** la oscuridad casi total y las **sombras** de las luces (los muros bloquean la luz) deciden qué se ve del mapa; no hay una capa aparte de niebla de guerra (**descartada** en la Fase 6: las sombras ya cumplen ese papel). Solo se ve a lo lejos lo que tiene luz propia (braseros, hojas de coca). Los discos de Inti **no** tienen luz propia (ver 3.4).
   - *Pendiente (pospuesto en Fase 5, revisar en Fase 9 o cuando haya más fuentes de luz):* en vista cenital la cámara ve todo lo iluminado aunque haya un muro de por medio. Los **enemigos** solo serán visibles si el Inca tiene **línea de visión** hacia ellos, para que no se los vea a través de los muros junto a un brasero.
-    - En pruebas (Fase 5) el caso existe, pero la luz tenue del brasero lo disimula: el Mallqui recién se distingue cuando la antorcha lo alumbra, y para entonces ya está persiguiendo al Inca. Por ahora no molesta; se revisará al sumar luces (Amuleto de Inti, más braseros, etc.).
+    - En pruebas (Fase 5) el caso existe, pero la luz tenue del brasero lo disimula: el Mallqui recién se distingue cuando la antorcha lo alumbra, y para entonces ya está persiguiendo al Inca. Por ahora no molesta; se revisará al sumar luces (más braseros, etc.).
 - Dilema estratégico: arriesgarse a explorar más lejos vs. volver a recargar (sabiendo que el camino de vuelta puede haber cambiado).
 
 ### 3.4 Objetivo: Los 3 Discos de Inti
@@ -116,7 +116,7 @@ Un príncipe inca huye de la conquista española y se refugia en una cueva ances
 - Al colocar el **tercer** disco, la puerta se abre (ver Final en 2. Narrativa); no hay el cambio de salas de los actos anteriores, sino un **derrumbe** que une la sala de la puerta con sus vecinas y forma la arena del Amaru (Fase 7).
 - **El disco no brilla por sí solo** (decisión Fase 6), a diferencia de las hojas de coca: en la oscuridad es invisible y hay que buscarlo con la antorcha. **Solo bajo la luz de la antorcha** el oro del Inti emite un destello, que lo distingue del suelo y premia el haber explorado iluminando.
   - El disco y la puerta final son **escenas propias** (como el tótem de Wiracocha), no celdas del TileMap.
-- **Usar un arma suelta el disco** (decisión Fase 6): el Inca necesita las manos para la macana, la honda o el humo (ver 3.5). Cargar el disco no limita el movimiento; pelear es posible, pero tiene un costo.
+- **Usar un arma suelta el disco** (decisión Fase 6): el Inca necesita las manos para la macana (ver 3.5). Cargar el disco no limita el movimiento; pelear es posible, pero tiene un costo.
   - Al usar un arma, el disco **cae desplazado** a un costado del Inca (no a sus pies) y queda en el suelo.
   - **Recogerlo es automático** al pasar por encima, como las hojas de coca. Caer desplazado evita que el Inca lo vuelva a recoger en el mismo instante en que lo suelta.
   - **Mientras el disco está en el suelo, Supay sigue persiguiendo al Inca:** su presa es el portador, y el Inca todavía puede retomarlo.
@@ -137,10 +137,8 @@ El jugador **no puede matar** a las criaturas mitológicas; solo aturdir, cegar 
 | Herramienta | Tipo | Función |
 |---|---|---|
 | Macana | Cuerpo a cuerpo | Cada golpe interrumpe el ataque del Mallqui; dos golpes lo aturden 5 segundos. No gasta stamina: su costo es que es lenta y deja al Inca quieto un instante *(decisión Fase 7)* |
-| Honda (Waraka) | A distancia | Aturde/distrae, munición limitada |
-| Bolas de humo de coca/ají | Área | Ciega y aturde temporalmente |
-| Amuleto de Inti | Especial | Destello cegador, daña a criaturas de oscuridad, cooldown largo, consume energía de antorcha |
-| Champi (escudo) | Defensa | Bloquea ataques frontales, inmoviliza al usarlo |
+
+- **La macana es la única arma del Inca** *(decisión Fase 7)*. Sus otras ayudas son los dos poderes de los aliados sagrados, **Cóndor y Puma** (ver 3.6). Se descartan la honda, las bolas de humo, el Amuleto de Inti y el Champi.
 
 - **El Amaru (enfrentamiento final)** es la única criatura a la que el Inca "vence", y aun así sin matarla: tiene mucha energía y hay que bajársela a golpes de macana hasta **aturdirlo**; entonces el Inca gana y cruza a la Ciudad Perdida. Con Supay solo se puede huir; con el Amaru, por fin, se puede plantar cara, pero apenas alcanza para aturdirlo.
   - **Arena:** la pelea es en la arena larga y **sin puertas** que abre el derrumbe (si al derrumbarse queda un Mallqui dentro de las salas que se unen, hay que sacarlo, p. ej. con un destello), iluminada por la luz de Inti, que deja la antorcha al 100 % y sin gasto (ver Final en 2. Narrativa). El Amaru sale **entero** del portal, busca al Inca y lo persigue: hay persecución y pelea.
@@ -160,7 +158,13 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
 - **Cóndor y Puma se implementan en la Fase 7**, junto con el combate (decisión Fase 6).
 
 - **Cóndor:** invocable en altares específicos → vista cenital temporal para "espiar" el laberinto. Los altares **se recolocan junto con los tótems** cada vez que cambian las salas. Es especialmente valioso justo después de un cambio de salas, para reorientarse en la cueva nueva.
-- **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento.
+- **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
+  - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él. **Radio: 192 px (~6 celdas)**, un poco mayor que el alcance del chicote del Supay (162 px), para que se pueda usar antes de recibir el latigazo. La onda visual crece hasta ese mismo radio.
+  - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
+  - Afecta al **Mallqui y a Supay** (Supay sigue persiguiendo tras el empuje: soltar el disco no lo hunde, solo recolocarlo; ver 3.4). Un Mallqui aturdido no se empuja (sigue en el suelo). **No afecta al Amaru**, al que solo se vence a golpes de macana.
+  - **Cooldown inicial: 30 s** (a ajustar en pruebas). La interfaz indica cuándo está listo: un ícono de cabeza de puma en la esquina inferior izquierda, gris durante el enfriamiento, que se va coloreando en sentido horario hasta quedar completo.
+  - **Usar el Puma suelta el disco de Inti**, igual que la macana (ver 3.4): escapar tiene un costo.
+  - **El Inca lo tiene desde el principio**, listo para usar: el Puma, guardián del Kay Pacha, es lo único de su mundo que lo acompaña al Ukhu Pacha.
 
 ### 3.7 Vigor del Inca
 - El Inca tiene un **vigor** (`float`, vigor máximo configurable). **Toda muerte pasa por el vigor:** cuando llega a 0, el Inca muere (ver 4. Condiciones de derrota).
@@ -278,7 +282,7 @@ public partial class Inca : CharacterBody2D
 - [x] **Fase 4:** Sistema de antorcha (luz dinámica + recarga en tótems)
 - [x] **Fase 5:** Primer enemigo funcional: el **Mallqui** (patrulla, detección por línea de visión, persecución, golpe que baja el vigor y cantidad según las salas). Pospuesto: su visibilidad solo con línea de visión del Inca (ver 3.3) y su entrada saliendo de un muro (Fase 9, pulido); sujetar al Inca (parálisis, ver 4) pasa a la Fase 7, junto al combate de aturdimiento (decisión Fase 6)
 - [x] **Fase 6:** Sistema de recolección de los 3 discos de Inti + puerta final (incluye a Supay como guardián de cada disco y reponer las hojas de coca al colocar cada disco, ver 3.4 y 3.7)
-- [ ] **Fase 7:** Combate de aturdimiento (macana, honda, humo; usar un arma suelta el disco de Inti, ver 3.4) + aliados Cóndor (altares) y Puma (cooldown) + enfrentamiento final con el Amaru (derrumbe que forma la arena, luz de Inti, persecución, 2 Mallquis a mitad de vigor; ver 3.5) + parálisis (ver 4)
+- [ ] **Fase 7:** Combate de aturdimiento (macana, única arma; usarla suelta el disco de Inti, ver 3.4) + aliados Cóndor (altares) y Puma (cooldown) + enfrentamiento final con el Amaru (derrumbe que forma la arena, luz de Inti, persecución, 2 Mallquis a mitad de vigor; ver 3.5) + parálisis (ver 4)
 - [ ] **Fase 8:** Arte pixel definitivo + animaciones
 - [ ] **Fase 9:** Pulido, sonido, música, menú y pantalla de derrota/victoria (incluye el video final: el Inca divisa la Ciudad Perdida y tira la antorcha; Godot reproduce video nativo solo en Ogg Theora `.ogv`, alternativa: escena en el motor con `AnimationPlayer`)
 - [ ] **Fase 10:** Exportación y evaluación de plataformas (Steam / Itch.io / móvil)
