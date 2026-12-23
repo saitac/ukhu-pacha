@@ -159,9 +159,9 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
 
 - **Cóndor:** invocable en altares específicos → vista cenital temporal para "espiar" el laberinto. Los altares **se recolocan junto con los tótems** cada vez que cambian las salas. Es especialmente valioso justo después de un cambio de salas, para reorientarse en la cueva nueva.
 - **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
-  - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él.
+  - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él. **Radio: 192 px (~6 celdas)**, un poco mayor que el alcance del chicote del Supay (162 px), para que se pueda usar antes de recibir el latigazo. La onda visual crece hasta ese mismo radio.
   - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
-  - Afecta al **Mallqui y a Supay**; **no al Amaru**, al que solo se vence a golpes de macana.
+  - Afecta al **Mallqui y a Supay** (Supay sigue persiguiendo tras el empuje: soltar el disco no lo hunde, solo recolocarlo; ver 3.4). Un Mallqui aturdido no se empuja (sigue en el suelo). **No afecta al Amaru**, al que solo se vence a golpes de macana.
   - **Cooldown inicial: 30 s** (a ajustar en pruebas). La interfaz indica cuándo está listo.
   - **Usar el Puma suelta el disco de Inti**, igual que la macana (ver 3.4): escapar tiene un costo.
   - **El Inca lo tiene desde el principio**, listo para usar: el Puma, guardián del Kay Pacha, es lo único de su mundo que lo acompaña al Ukhu Pacha.

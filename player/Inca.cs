@@ -29,6 +29,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float FuerzaPuma = 600f;
 
+	[Export]
+	public float RadioPuma = 192f;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -71,6 +74,9 @@ public partial class Inca : CharacterBody2D
 		_zonaMacana = GetNode<Area2D>("ZonaMacana");
 		_ondaPuma = GetNode<Sprite2D>("OndaPuma");
 		_zonaPuma = GetNode<Area2D>("ZonaPuma");
+
+		CollisionShape2D zonaPumaCollision = _zonaPuma.GetNode<CollisionShape2D>("CollisionShape2D");
+		((CircleShape2D)zonaPumaCollision.Shape).Radius = RadioPuma;
 
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
@@ -305,8 +311,10 @@ public partial class Inca : CharacterBody2D
 		modulateColor.A = 1f;
 		_ondaPuma.Modulate = modulateColor;
 
+		float escalaFinal = RadioPuma / (_ondaPuma.Texture.GetWidth() / 2f);
+
 		_tweenOndaPuma = CreateTween();
-		_tweenOndaPuma.TweenProperty(_ondaPuma, Sprite2D.PropertyName.Scale.ToString(), Vector2.One, DuracionOndaPuma)
+		_tweenOndaPuma.TweenProperty(_ondaPuma, Sprite2D.PropertyName.Scale.ToString(), new Vector2(escalaFinal, escalaFinal), DuracionOndaPuma)
 			.SetTrans(Tween.TransitionType.Cubic)
 			.SetEase(Tween.EaseType.Out);
 		_tweenOndaPuma.Parallel().TweenProperty(_ondaPuma, $"{Sprite2D.PropertyName.Modulate}:a", 0.0f, DuracionOndaPuma)

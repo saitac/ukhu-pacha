@@ -8,7 +8,8 @@ public partial class Supay : Enemigo
 		Apareciendo,
 		Persiguiendo,
 		Atacando,
-		Desapareciendo
+		Desapareciendo,
+		Empujado
 	}
 
 	[Signal]
@@ -41,6 +42,7 @@ public partial class Supay : Enemigo
 	private Tween _tweenDestello;
 	private float _energiaReposo;
 	private CpuParticles2D _humareda;
+	private double _tiempoEmpujado;
 
 	public bool EstaFueraDeEscena => _estado == Estado.FueraDeEscena;
 
@@ -87,6 +89,15 @@ public partial class Supay : Enemigo
 					}
 				}
 				break;
+			case Estado.Empujado:
+				_tiempoEmpujado -= delta;
+				Velocity = Velocity.MoveToward(Vector2.Zero, DesaceleracionEmpuje * (float)delta);
+				MoveAndSlide();
+				if (_tiempoEmpujado <= 0)
+				{
+					CambiarEstado(Estado.Persiguiendo);
+				}
+				break;
 		}
 	}
 
@@ -99,6 +110,17 @@ public partial class Supay : Enemigo
 			_discoInti.Tomado -= OnDiscoTomado;
 			_discoInti.Liberado -= OnDiscoLiberado;
 		}
+	}
+
+	public override void RecibirEmpuje(Vector2 impulso)
+	{
+		if (_estado is Estado.FueraDeEscena or Estado.Apareciendo or Estado.Desapareciendo)
+		{
+			return;
+		}
+
+		Velocity = impulso;
+		CambiarEstado(Estado.Empujado);
 	}
 
 	public void Inicializar(Laberinto laberinto, Inca inca, DiscoInti discoInti)
@@ -142,6 +164,12 @@ public partial class Supay : Enemigo
 				_chicote.Visible = false;
 				_sprite.PlayBackwards("emerger");
 				break;
+			case Estado.Empujado:
+				_chicote.Stop();
+				_chicote.Visible = false;
+				_sprite.Play("idle-" + SufijoSprite);
+				_tiempoEmpujado = DuracionEmpuje;
+				break;
 		}
 	}
 
@@ -163,7 +191,7 @@ public partial class Supay : Enemigo
 
 	private void OnDiscoLiberado()
 	{
-		if (_estado is Estado.Persiguiendo or Estado.Atacando)
+		if (_estado is Estado.Persiguiendo or Estado.Atacando or Estado.Empujado)
 		{
 			CambiarEstado(Estado.Desapareciendo);
 		}
