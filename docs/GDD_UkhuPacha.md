@@ -161,7 +161,7 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
   - **Sin altares:** se descartan para no saturar el mapa de "estaciones" (ya están los tótems, las hojas de coca y los discos).
   - **Funciona por cargas:** el Inca empieza con **1 carga** y gana **+1 al colocar el primer disco** y **+1 al colocar el segundo**. El tercer disco no da carga: con él empieza el enfrentamiento con el Amaru y espiar ya no tiene sentido. **Máximo 3 usos por partida.** El Cóndor, mensajero del Hanan Pacha, acude cuando el Inca devuelve una reliquia de Inti: el premio llega justo cuando la cueva se reordena.
   - **Las cargas se acumulan** si no se usan: guardarlas también es una decisión táctica.
-  - **Desde arriba se ve el mapa** (muros, puertas, tótems, hojas de coca, discos) **y los enemigos como puntos o siluetas**, no con su sprite completo.
+  - **Desde arriba se ve el mapa** (muros, puertas, tótems, hojas de coca, discos) **y los enemigos moviéndose**. Se probó en el juego: al zoom de la vista los sprites normales se distinguen bien, así que no hacen falta marcas especiales (se puede revisar en la Fase 8, con el arte definitivo).
   - **La vista dura 5 s** (a ajustar en pruebas). Mientras dura, **el Inca queda quieto** y los enemigos se siguen moviendo: ese es el costo del poder.
   - **Usar el Cóndor no suelta el disco de Inti:** es una visión, no un esfuerzo físico como la macana o el Puma. Así sigue siendo útil justo cuando el Inca lleva el disco.
   - **Se invoca con la tecla Q.** Como el Puma, **no se puede usar con el Inca agotado**, ni en medio de un golpe de macana o de un sobresalto.
