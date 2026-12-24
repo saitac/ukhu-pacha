@@ -35,6 +35,9 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float RadioPuma = 192f;
 
+	[Export]
+	public int CargasInicialesCondor = 1;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -62,6 +65,7 @@ public partial class Inca : CharacterBody2D
 	private Sprite2D _ondaPuma;
 	private Tween _tweenOndaPuma;
 	private Area2D _zonaPuma;
+	private int _cargasActualesCondor;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -80,6 +84,8 @@ public partial class Inca : CharacterBody2D
 
 		CollisionShape2D zonaPumaCollision = _zonaPuma.GetNode<CollisionShape2D>("CollisionShape2D");
 		((CircleShape2D)zonaPumaCollision.Shape).Radius = RadioPuma;
+
+		_cargasActualesCondor = CargasInicialesCondor;
 
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
@@ -131,6 +137,15 @@ public partial class Inca : CharacterBody2D
 				EmpujarEnemigos();
 				EmitSignal(SignalName.AccionDeCombate);
 				_pumaRestante = EnfriamientoPuma;
+			}
+		}
+
+		if (Input.IsActionJustPressed("condor"))
+		{
+			if (!_vigor.EstaAgotado && _cargasActualesCondor > 0)
+			{
+				_cargasActualesCondor -= 1;
+				GD.Print($"¡Cóndor!, cargas restantes: {_cargasActualesCondor}");
 			}
 		}
 

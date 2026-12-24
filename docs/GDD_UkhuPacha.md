@@ -164,6 +164,7 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
   - **Desde arriba se ve el mapa** (muros, puertas, tótems, hojas de coca, discos) **y los enemigos como puntos o siluetas**, no con su sprite completo.
   - **La vista dura 5 s** (a ajustar en pruebas). Mientras dura, **el Inca queda quieto** y los enemigos se siguen moviendo: ese es el costo del poder.
   - **Usar el Cóndor no suelta el disco de Inti:** es una visión, no un esfuerzo físico como la macana o el Puma. Así sigue siendo útil justo cuando el Inca lleva el disco.
+  - **Se invoca con la tecla Q.** Como el Puma, **no se puede usar con el Inca agotado**, ni en medio de un golpe de macana o de un sobresalto.
 - **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
   - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él. **Radio: 192 px (~6 celdas)**, un poco mayor que el alcance del chicote del Supay (162 px), para que se pueda usar antes de recibir el latigazo. La onda visual crece hasta ese mismo radio.
   - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
