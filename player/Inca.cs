@@ -11,6 +11,12 @@ public partial class Inca : CharacterBody2D
 	[Signal]
 	public delegate void EnfriamientoPumaCambiadoEventHandler(float progreso);
 
+	[Signal]
+	public delegate void CondorIniciadoEventHandler();
+
+	[Signal]
+	public delegate void CondorTerminadoEventHandler();
+
 	[Export]
 	public float ProporcionGracia = 0.5f;
 
@@ -37,6 +43,9 @@ public partial class Inca : CharacterBody2D
 
 	[Export]
 	public int CargasInicialesCondor = 1;
+
+	[Export]
+	public float DuracionVistaCondor = 5.0f;
 
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
@@ -66,6 +75,7 @@ public partial class Inca : CharacterBody2D
 	private Tween _tweenOndaPuma;
 	private Area2D _zonaPuma;
 	private int _cargasActualesCondor;
+	private float _tiempoVistaCondor;
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -123,6 +133,18 @@ public partial class Inca : CharacterBody2D
 			return;
 		}
 
+		if (_tiempoVistaCondor > 0)
+		{
+			_tiempoVistaCondor -= (float)delta;
+			Velocity = Vector2.Zero;
+			ActualizaAnimacion(Vector2.Zero);
+			if (_tiempoVistaCondor <= 0)
+			{
+				EmitSignal(SignalName.CondorTerminado);
+			}
+			return;
+		}
+
 		if (Input.IsActionJustPressed("atacar"))
 		{
 			IniciarAtaque();
@@ -145,7 +167,8 @@ public partial class Inca : CharacterBody2D
 			if (!_vigor.EstaAgotado && _cargasActualesCondor > 0)
 			{
 				_cargasActualesCondor -= 1;
-				GD.Print($"¡Cóndor!, cargas restantes: {_cargasActualesCondor}");
+				_tiempoVistaCondor = DuracionVistaCondor;
+				EmitSignal(SignalName.CondorIniciado);
 			}
 		}
 

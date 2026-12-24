@@ -132,6 +132,8 @@ public partial class Laberinto : Node2D
 
 		_Inca.Murio += OnIncaMurio;
 		_Inca.EnfriamientoPumaCambiado += OnEnfriamientoPumaCambiado;
+		_Inca.CondorIniciado += OnCondorIniciado;
+		_Inca.CondorTerminado += OnCondorTerminado;
 
 		DibujarPiso();
 
@@ -1895,5 +1897,17 @@ public partial class Laberinto : Node2D
 	private void OnEnfriamientoPumaCambiado(float progreso)
 	{
 		_indicadorPuma.Actualizar(progreso);
+	}
+
+	private void OnCondorIniciado()
+	{
+		_oscuridad.Visible = false;
+		_CamaraInca.AlejarVistaCondor();
+	}
+
+	private void OnCondorTerminado()
+	{
+		_oscuridad.Visible = true;
+		_CamaraInca.AcercarVistaCondor();
 	}
 }
