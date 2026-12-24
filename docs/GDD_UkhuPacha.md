@@ -162,7 +162,8 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
   - **Funciona por cargas:** el Inca empieza con **1 carga** y gana **+1 al colocar el primer disco** y **+1 al colocar el segundo**. El tercer disco no da carga: con él empieza el enfrentamiento con el Amaru y espiar ya no tiene sentido. **Máximo 3 usos por partida.** El Cóndor, mensajero del Hanan Pacha, acude cuando el Inca devuelve una reliquia de Inti: el premio llega justo cuando la cueva se reordena.
   - **Las cargas se acumulan** si no se usan: guardarlas también es una decisión táctica.
   - **Desde arriba se ve el mapa** (muros, puertas, tótems, hojas de coca, discos) **y los enemigos como puntos o siluetas**, no con su sprite completo.
-  - *Por definir:* duración de la vista, si el Inca queda quieto mientras dura y si usarlo suelta el disco de Inti.
+  - **La vista dura 5 s** (a ajustar en pruebas). Mientras dura, **el Inca queda quieto** y los enemigos se siguen moviendo: ese es el costo del poder.
+  - **Usar el Cóndor no suelta el disco de Inti:** es una visión, no un esfuerzo físico como la macana o el Puma. Así sigue siendo útil justo cuando el Inca lleva el disco.
 - **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
   - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él. **Radio: 192 px (~6 celdas)**, un poco mayor que el alcance del chicote del Supay (162 px), para que se pueda usar antes de recibir el latigazo. La onda visual crece hasta ese mismo radio.
   - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
