@@ -50,7 +50,7 @@ Un príncipe inca huye de la conquista española y se refugia en una cueva ances
   | Disparador | Qué cambia | Sensación buscada |
   |---|---|---|
   | **Tiempo** (ciclos periódicos) | La disposición de las **puertas** (se cierran unas, se abren otras); la forma de las salas se mantiene | Inquietud constante: "¿esta puerta estaba aquí?" |
-  | **Colocar un disco de Inti en la puerta final** | La **forma de las salas** (y con ellas las puertas) + **reubicación de la puerta final** + recolocación de tótems de Wiracocha y altares de Cóndor + reposición de las hojas de coca (ver 3.7) | Golpe dramático, un cambio de acto: la cueva reacciona a la reliquia devuelta y se reordena por completo |
+  | **Colocar un disco de Inti en la puerta final** | La **forma de las salas** (y con ellas las puertas) + **reubicación de la puerta final** + recolocación de tótems de Wiracocha + una carga del Cóndor (salvo el tercer disco, ver 3.6) + reposición de las hojas de coca (ver 3.7) | Golpe dramático, un cambio de acto: la cueva reacciona a la reliquia devuelta y se reordena por completo |
 
   - Con tres discos, la cueva tiene **cuatro "versiones"** de salas por partida: el juego se estructura en actos.
   - Entre un disco y el siguiente las salas y los tótems no se mueven, así que "volver a recargar" sigue siendo un plan válido aunque las puertas hayan cambiado (ver 3.3).
@@ -151,13 +151,18 @@ Cada recurso se recarga con un mecanismo distinto, para que el mapa no se llene 
 | Recurso | Cómo se recarga |
 |---|---|
 | Luz (antorcha) | Tótems de Wiracocha (en un lugar) |
-| Cóndor | Altares (en un lugar) |
-| Puma | Tiempo (cooldown), sin tótem ni altar |
+| Cóndor | Cargas: una al inicio y una al colocar cada uno de los dos primeros discos de Inti (ver más abajo) |
+| Puma | Tiempo (cooldown), sin tótem |
 | Vigor | Hojas de coca flotantes y limitadas: se recolocan con cada ciclo de puertas y se reponen al colocar un disco de Inti (ver 3.7) |
 
 - **Cóndor y Puma se implementan en la Fase 7**, junto con el combate (decisión Fase 6).
 
-- **Cóndor:** invocable en altares específicos → vista cenital temporal para "espiar" el laberinto. Los altares **se recolocan junto con los tótems** cada vez que cambian las salas. Es especialmente valioso justo después de un cambio de salas, para reorientarse en la cueva nueva.
+- **Cóndor:** vista cenital temporal para "espiar" el laberinto. Es especialmente valioso justo después de un cambio de salas, para reorientarse en la cueva nueva. *(Decisiones Fase 7:)*
+  - **Sin altares:** se descartan para no saturar el mapa de "estaciones" (ya están los tótems, las hojas de coca y los discos).
+  - **Funciona por cargas:** el Inca empieza con **1 carga** y gana **+1 al colocar el primer disco** y **+1 al colocar el segundo**. El tercer disco no da carga: con él empieza el enfrentamiento con el Amaru y espiar ya no tiene sentido. **Máximo 3 usos por partida.** El Cóndor, mensajero del Hanan Pacha, acude cuando el Inca devuelve una reliquia de Inti: el premio llega justo cuando la cueva se reordena.
+  - **Las cargas se acumulan** si no se usan: guardarlas también es una decisión táctica.
+  - **Desde arriba se ve el mapa** (muros, puertas, tótems, hojas de coca, discos) **y los enemigos como puntos o siluetas**, no con su sprite completo.
+  - *Por definir:* duración de la vista, si el Inca queda quieto mientras dura y si usarlo suelta el disco de Inti.
 - **Puma:** empuje/aturdimiento de emergencia con cooldown largo, para escapar de un acorralamiento. *(Decisiones Fase 7:)*
   - Empuja a **todos los enemigos dentro de un radio** alrededor del Inca, cada uno en línea recta alejándose de él. **Radio: 192 px (~6 celdas)**, un poco mayor que el alcance del chicote del Supay (162 px), para que se pueda usar antes de recibir el latigazo. La onda visual crece hasta ese mismo radio.
   - Tras el empuje, el enemigo se desliza y queda **quieto un instante** (~2 s en total, deslizamiento incluido; no es el aturdimiento de la macana).
@@ -282,7 +287,7 @@ public partial class Inca : CharacterBody2D
 - [x] **Fase 4:** Sistema de antorcha (luz dinámica + recarga en tótems)
 - [x] **Fase 5:** Primer enemigo funcional: el **Mallqui** (patrulla, detección por línea de visión, persecución, golpe que baja el vigor y cantidad según las salas). Pospuesto: su visibilidad solo con línea de visión del Inca (ver 3.3) y su entrada saliendo de un muro (Fase 9, pulido); sujetar al Inca (parálisis, ver 4) pasa a la Fase 7, junto al combate de aturdimiento (decisión Fase 6)
 - [x] **Fase 6:** Sistema de recolección de los 3 discos de Inti + puerta final (incluye a Supay como guardián de cada disco y reponer las hojas de coca al colocar cada disco, ver 3.4 y 3.7)
-- [ ] **Fase 7:** Combate de aturdimiento (macana, única arma; usarla suelta el disco de Inti, ver 3.4) + aliados Cóndor (altares) y Puma (cooldown) + enfrentamiento final con el Amaru (derrumbe que forma la arena, luz de Inti, persecución, 2 Mallquis a mitad de vigor; ver 3.5) + parálisis (ver 4)
+- [ ] **Fase 7:** Combate de aturdimiento (macana, única arma; usarla suelta el disco de Inti, ver 3.4) + aliados Cóndor (cargas) y Puma (cooldown) + enfrentamiento final con el Amaru (derrumbe que forma la arena, luz de Inti, persecución, 2 Mallquis a mitad de vigor; ver 3.5) + parálisis (ver 4)
 - [ ] **Fase 8:** Arte pixel definitivo + animaciones
 - [ ] **Fase 9:** Pulido, sonido, música, menú y pantalla de derrota/victoria (incluye el video final: el Inca divisa la Ciudad Perdida y tira la antorcha; Godot reproduce video nativo solo en Ogg Theora `.ogv`, alternativa: escena en el motor con `AnimationPlayer`)
 - [ ] **Fase 10:** Exportación y evaluación de plataformas (Steam / Itch.io / móvil)
@@ -305,7 +310,6 @@ public partial class Inca : CharacterBody2D
 
 ## 10. Preguntas abiertas / por definir
 
-- ¿Cuántos altares de Cóndor habrá por partida? (Puma ya no usa altares: se recarga por cooldown.) — se define en la Fase 7.
 - ¿Habrá progresión entre partidas (desbloqueables) o cada run es 100% independiente (roguelike puro)?
 - Definir tamaño exacto del grid y ritmo de cámara/zoom.
 - ¿La respiración del Inca (ver 3.7) va acompañada de un latido que se acelera, o basta con la respiración?
