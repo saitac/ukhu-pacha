@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bgvdssqyteqk5"]
 
 [ext_resource type="Texture2D" uid="uid://bk34px04qx73q" path="res://interfaz/indicador_condor/sprites/condor-icono.png" id="1_qlk0t"]
+[ext_resource type="Script" uid="uid://bitk78uptm8w3" path="res://interfaz/indicador_condor/IndicadorCondor.cs" id="1_u6xnn"]
 
 [node name="IndicadorCondor" type="CanvasLayer" unique_id=994037090]
+script = ExtResource("1_u6xnn")
 
 [node name="Fila" type="HBoxContainer" parent="." unique_id=989747811]
 anchors_preset = -1
