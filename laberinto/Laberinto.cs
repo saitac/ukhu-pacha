@@ -1630,6 +1630,7 @@ public partial class Laberinto : Node2D
 	{
 		_contadorDiscos.Actualizar(colocados);
 		_supay.AjustarNivel(colocados);
+		_Inca.AgregarCargaCondor();
 
 		if (_supay.EstaFueraDeEscena)
 		{

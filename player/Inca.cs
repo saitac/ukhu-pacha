@@ -47,6 +47,10 @@ public partial class Inca : CharacterBody2D
 	[Export]
 	public float DuracionVistaCondor = 5.0f;
 
+	// 1 inicial + 1 por disco 1 y 2
+	[Export]
+	public int MaxCargasCondor = 3;
+
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
 	private const float EnergiaDestello = 2.5f;
@@ -287,6 +291,16 @@ public partial class Inca : CharacterBody2D
 		_tweenSobresalto.TweenProperty(_incaSprite, AnimatedSprite2D.PropertyName.Position.ToString(), _posicionReposoSprite, DuracionSobresalto / 2)
 			.SetTrans(Tween.TransitionType.Cubic)
 			.SetEase(Tween.EaseType.In);
+	}
+
+	public void AgregarCargaCondor()
+	{
+		if (_cargasActualesCondor >= MaxCargasCondor)
+		{
+			return;
+		}
+		_cargasActualesCondor++;
+		GD.Print($"Cargar actuales Condor: {_cargasActualesCondor}");
 	}
 
 	private void Destellar(Color color)
