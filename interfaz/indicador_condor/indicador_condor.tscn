@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bgvdssqyteqk5"]
+
+[ext_resource type="Texture2D" uid="uid://bk34px04qx73q" path="res://interfaz/indicador_condor/sprites/condor-icono.png" id="1_qlk0t"]
+[ext_resource type="Script" uid="uid://bitk78uptm8w3" path="res://interfaz/indicador_condor/IndicadorCondor.cs" id="1_u6xnn"]
+
+[node name="IndicadorCondor" type="CanvasLayer" unique_id=994037090]
+script = ExtResource("1_u6xnn")
+
+[node name="Fila" type="HBoxContainer" parent="." unique_id=989747811]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -80.0
+offset_right = 176.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="Icono" type="TextureRect" parent="Fila" unique_id=1431456149]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("1_qlk0t")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cantidad" type="Label" parent="Fila" unique_id=1175494631]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "x0"
+vertical_alignment = 1

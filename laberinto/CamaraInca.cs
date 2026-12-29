@@ -5,12 +5,14 @@ public partial class CamaraInca : Camera2D
 	private const float ZoomJuego = 1.0f;
 	private const float ZoomMapa = 0.2f;
 	private const float IntensidadMaximaTemblor = 4.0f;
+	private const float DuracionZoomCondor = 0.5f;
 
 	private bool _vistaMapa = false;
 	private float _duracionAviso = 0.0f;
 	private float _transcurridoAviso = 0.0f;
 	private float _duracionGolpe = 0.0f;
 	private float _transcurridoGolpe = 0.0f;
+	private Tween _tweenVistaCondor;
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
@@ -77,4 +79,17 @@ public partial class CamaraInca : Camera2D
 		_duracionGolpe = duracion;
 		_transcurridoGolpe = 0.0f;
 	}
+
+	private void AnimarZoom(float zoomFinal)
+	{
+		_tweenVistaCondor?.Kill();
+		_tweenVistaCondor = CreateTween();
+		_tweenVistaCondor.TweenProperty(this, Camera2D.PropertyName.Zoom.ToString(), Vector2.One * zoomFinal, DuracionZoomCondor)
+			.SetTrans(Tween.TransitionType.Cubic)
+			.SetEase(Tween.EaseType.InOut);
+	}
+
+	public void AlejarVistaCondor() => AnimarZoom(ZoomMapa);
+
+	public void AcercarVistaCondor() => AnimarZoom(ZoomJuego);
 }

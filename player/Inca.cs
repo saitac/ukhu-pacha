@@ -11,6 +11,15 @@ public partial class Inca : CharacterBody2D
 	[Signal]
 	public delegate void EnfriamientoPumaCambiadoEventHandler(float progreso);
 
+	[Signal]
+	public delegate void CondorIniciadoEventHandler();
+
+	[Signal]
+	public delegate void CondorTerminadoEventHandler();
+
+	[Signal]
+	public delegate void CargasCondorCambiadasEventHandler(int cargas);
+
 	[Export]
 	public float ProporcionGracia = 0.5f;
 
@@ -34,6 +43,16 @@ public partial class Inca : CharacterBody2D
 
 	[Export]
 	public float RadioPuma = 192f;
+
+	[Export]
+	public int CargasInicialesCondor = 1;
+
+	[Export]
+	public float DuracionVistaCondor = 5.0f;
+
+	// 1 inicial + 1 por disco 1 y 2
+	[Export]
+	public int MaxCargasCondor = 3;
 
 	private const float DuracionSubida = 0.5f;
 	private const float DuracionBajada = 0.8f;
@@ -62,6 +81,17 @@ public partial class Inca : CharacterBody2D
 	private Sprite2D _ondaPuma;
 	private Tween _tweenOndaPuma;
 	private Area2D _zonaPuma;
+	private int _cargasActualesCondor;
+	private float _tiempoVistaCondor;
+	public int CargasActualesCondor
+	{
+		get => _cargasActualesCondor;
+		private set
+		{
+			_cargasActualesCondor = value;
+			EmitSignal(SignalName.CargasCondorCambiadas, value);
+		}
+	}
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -80,6 +110,8 @@ public partial class Inca : CharacterBody2D
 
 		CollisionShape2D zonaPumaCollision = _zonaPuma.GetNode<CollisionShape2D>("CollisionShape2D");
 		((CircleShape2D)zonaPumaCollision.Shape).Radius = RadioPuma;
+
+		CargasActualesCondor = CargasInicialesCondor;
 
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
@@ -117,6 +149,18 @@ public partial class Inca : CharacterBody2D
 			return;
 		}
 
+		if (_tiempoVistaCondor > 0)
+		{
+			_tiempoVistaCondor -= (float)delta;
+			Velocity = Vector2.Zero;
+			ActualizaAnimacion(Vector2.Zero);
+			if (_tiempoVistaCondor <= 0)
+			{
+				EmitSignal(SignalName.CondorTerminado);
+			}
+			return;
+		}
+
 		if (Input.IsActionJustPressed("atacar"))
 		{
 			IniciarAtaque();
@@ -131,6 +175,16 @@ public partial class Inca : CharacterBody2D
 				EmpujarEnemigos();
 				EmitSignal(SignalName.AccionDeCombate);
 				_pumaRestante = EnfriamientoPuma;
+			}
+		}
+
+		if (Input.IsActionJustPressed("condor"))
+		{
+			if (!_vigor.EstaAgotado && CargasActualesCondor > 0)
+			{
+				CargasActualesCondor -= 1;
+				_tiempoVistaCondor = DuracionVistaCondor;
+				EmitSignal(SignalName.CondorIniciado);
 			}
 		}
 
@@ -249,6 +303,15 @@ public partial class Inca : CharacterBody2D
 		_tweenSobresalto.TweenProperty(_incaSprite, AnimatedSprite2D.PropertyName.Position.ToString(), _posicionReposoSprite, DuracionSobresalto / 2)
 			.SetTrans(Tween.TransitionType.Cubic)
 			.SetEase(Tween.EaseType.In);
+	}
+
+	public void AgregarCargaCondor()
+	{
+		if (CargasActualesCondor >= MaxCargasCondor)
+		{
+			return;
+		}
+		CargasActualesCondor++;
 	}
 
 	private void Destellar(Color color)
