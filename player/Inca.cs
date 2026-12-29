@@ -17,6 +17,9 @@ public partial class Inca : CharacterBody2D
 	[Signal]
 	public delegate void CondorTerminadoEventHandler();
 
+	[Signal]
+	public delegate void CargasCondorCambiadasEventHandler(int cargas);
+
 	[Export]
 	public float ProporcionGracia = 0.5f;
 
@@ -80,6 +83,15 @@ public partial class Inca : CharacterBody2D
 	private Area2D _zonaPuma;
 	private int _cargasActualesCondor;
 	private float _tiempoVistaCondor;
+	private int CargasActualesCondor
+	{
+		get => _cargasActualesCondor;
+		set
+		{
+			_cargasActualesCondor = value;
+			EmitSignal(SignalName.CargasCondorCambiadas, value);
+		}
+	}
 
 	public Vector2 CentroCuerpo => _formaColision.GlobalPosition;
 	public Direccion UltimaDireccion => _incaUltimaDireccion;
@@ -99,7 +111,7 @@ public partial class Inca : CharacterBody2D
 		CollisionShape2D zonaPumaCollision = _zonaPuma.GetNode<CollisionShape2D>("CollisionShape2D");
 		((CircleShape2D)zonaPumaCollision.Shape).Radius = RadioPuma;
 
-		_cargasActualesCondor = CargasInicialesCondor;
+		CargasActualesCondor = CargasInicialesCondor;
 
 		_antorcha.Apagada += OnAntorchaApagada;
 		_vigor.Agotado += Morir;
@@ -168,9 +180,9 @@ public partial class Inca : CharacterBody2D
 
 		if (Input.IsActionJustPressed("condor"))
 		{
-			if (!_vigor.EstaAgotado && _cargasActualesCondor > 0)
+			if (!_vigor.EstaAgotado && CargasActualesCondor > 0)
 			{
-				_cargasActualesCondor -= 1;
+				CargasActualesCondor -= 1;
 				_tiempoVistaCondor = DuracionVistaCondor;
 				EmitSignal(SignalName.CondorIniciado);
 			}
@@ -295,12 +307,11 @@ public partial class Inca : CharacterBody2D
 
 	public void AgregarCargaCondor()
 	{
-		if (_cargasActualesCondor >= MaxCargasCondor)
+		if (CargasActualesCondor >= MaxCargasCondor)
 		{
 			return;
 		}
-		_cargasActualesCondor++;
-		GD.Print($"Cargar actuales Condor: {_cargasActualesCondor}");
+		CargasActualesCondor++;
 	}
 
 	private void Destellar(Color color)
