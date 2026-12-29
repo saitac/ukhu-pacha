@@ -83,10 +83,10 @@ public partial class Inca : CharacterBody2D
 	private Area2D _zonaPuma;
 	private int _cargasActualesCondor;
 	private float _tiempoVistaCondor;
-	private int CargasActualesCondor
+	public int CargasActualesCondor
 	{
 		get => _cargasActualesCondor;
-		set
+		private set
 		{
 			_cargasActualesCondor = value;
 			EmitSignal(SignalName.CargasCondorCambiadas, value);

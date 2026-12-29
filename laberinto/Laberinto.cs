@@ -32,6 +32,7 @@ public partial class Laberinto : Node2D
 	CanvasModulate _oscuridad;
 	CanvasLayer _cartelVictoria;
 	IndicadorPuma _indicadorPuma;
+	IndicadorCondor _indicadorCondor;
 	bool _regeneracionPendiente;
 
 	private enum Celda
@@ -119,6 +120,7 @@ public partial class Laberinto : Node2D
 		_oscuridad = GetNode<CanvasModulate>("Oscuridad");
 		_cartelVictoria = GetNode<CanvasLayer>("CartelVictoria");
 		_indicadorPuma = GetNode<IndicadorPuma>("IndicadorPuma");
+		_indicadorCondor = GetNode<IndicadorCondor>("IndicadorCondor");
 
 		_TimerMutacion.Timeout += OnCicloPuertas;
 
@@ -134,6 +136,9 @@ public partial class Laberinto : Node2D
 		_Inca.EnfriamientoPumaCambiado += OnEnfriamientoPumaCambiado;
 		_Inca.CondorIniciado += OnCondorIniciado;
 		_Inca.CondorTerminado += OnCondorTerminado;
+		_Inca.CargasCondorCambiadas += OnCargasCondorCambiadas;
+
+		OnCargasCondorCambiadas(_Inca.CargasActualesCondor);
 
 		DibujarPiso();
 
@@ -1910,5 +1915,10 @@ public partial class Laberinto : Node2D
 	{
 		_oscuridad.Visible = true;
 		_CamaraInca.AcercarVistaCondor();
+	}
+
+	private void OnCargasCondorCambiadas(int cargas)
+	{
+		_indicadorCondor.Actualizar(cargas);
 	}
 }
